@@ -1,0 +1,54 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font: 16px sans-serif;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background-image: url("img/fond-ecran-space-invaders.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+}
+
+.game {
+  width: 600px;
+  height: 600px;
+  background-image: url("./img/fond-ecran-game.png");
+  background-size: contain; /* ou 'contain' si vous voulez voir toute l'image */
+  background-position: center;
+  border-radius: 10px;
+  position: relative;
+  border: 2px solid white;
+}
+
+.my-spaceship {
+  width: 100px;
+  position: absolute;
+  bottom: 10px; /* Ajouté : colle en bas */
+}
+.enemy-spaceship {
+  object-fit: contain;
+  width: 100px;
+  position: absolute;
+  top: 0; /* Ajouté : colle en bas */
+  left: 50%; /* Ajouté : centre horizontalement */
+  transform: translateX(-50%); /* Ajouté : ajustement du centrage */
+}
+
+footer {
+  text-align: center;
+}
