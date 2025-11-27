@@ -11,6 +11,33 @@ if (map) {
   imgSpaceShip.alt = "my spaceship";
   imgSpaceShip.className = "my-spaceship";
   map.appendChild(imgSpaceShip);
+
+  // Scroll infini du fond
+  let posBackGroundImg = 0; // position verticale du fond (px)
+  const speed = 70; // vitesse en px/s
+  let lastTime = performance.now(); //méthode qui retourne un timestamp haute précision en millisecondes depuis le chargement de la page
+
+  function scrollBackground(now) {
+    const dt = (now - lastTime) / 1000; // delta time en secondes
+    lastTime = now;
+    posBackGroundImg += speed * dt; // déplace le fond vers le bas
+
+    // Hauteur du fond pour le loop
+    const backGroundImgHeight = map.clientHeight;
+    if (posBackGroundImg >= backGroundImgHeight)
+      posBackGroundImg -= backGroundImgHeight;
+
+    // Réinitialise quand on a scrollé d'une hauteur complète (boucle infinie)
+    if (posBackGroundImg >= backGroundImgHeight) {
+      posBackGroundImg -= backGroundImgHeight;
+    }
+
+    // Applique la nouvelle position
+    map.style.backgroundPosition = `center ${posBackGroundImg}px`;
+    requestAnimationFrame(scrollBackground);
+  }
+
+  requestAnimationFrame(scrollBackground);
 }
 
 document.addEventListener("keydown", function (event) {
@@ -20,7 +47,6 @@ document.addEventListener("keydown", function (event) {
 
   const currentLeft = parseInt(mySpaceShip.style.left, 10) || 0;
 
-  const maxTop = map.clientHeight - mySpaceShip.offsetHeight;
   const maxLeft = map.clientWidth - mySpaceShip.offsetWidth;
 
   if (["ArrowLeft", "ArrowRight"].includes(event.key)) {

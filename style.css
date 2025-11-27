@@ -28,8 +28,8 @@ h1 {
   width: 600px;
   height: 600px;
   background-image: url("./img/fond-ecran-game.png");
-  background-size: contain; /* ou 'contain' si vous voulez voir toute l'image */
-  background-position: center;
+  background-size: cover;
+
   border-radius: 10px;
   position: relative;
   border: 2px solid white;
