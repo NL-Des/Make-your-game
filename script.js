@@ -43,11 +43,11 @@ if (map) {
 document.addEventListener("keydown", function (event) {
   const mySpaceShip = document.querySelector(".my-spaceship");
   const map = this.querySelector(".game");
-  const step = 10;
+  const step = 10; // distance de déplacement en pixels à chaque touche
 
-  const currentLeft = parseInt(mySpaceShip.style.left, 10) || 0;
+  const currentLeft = parseFloat(mySpaceShip.style.left) || 0; //pos actuel :prend la valeur en px (exemple 127px, renvoi 127)
 
-  const maxLeft = map.clientWidth - mySpaceShip.offsetWidth;
+  const maxLeft = map.clientWidth - mySpaceShip.offsetWidth; // offsetWidth = contenu + padding gauche + padding droite + border gauche + border droite
 
   if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
     event.preventDefault();
