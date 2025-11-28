@@ -1,46 +1,26 @@
 import {scrollBackGround} from "./utils/scrollBackGround.js";
 import {createElementGame} from "./utils/createElementGame.js";
+import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 
 const map = document.querySelector(".game");
 let lastTime = performance.now();
+// on initialise la map et le vaisseau
+createElementGame(map);
+// on initialise la position du vaisseau et on ecoute les touches gauche et droite
+initMoveSpaceShip(map);
 
-if (map) {
-  createElementGame(map);
-  // Gestion des touches
-  document.addEventListener("keydown", function (event) {
-    const mySpaceShip = document.querySelector(".my-spaceship");
-    const step = 10;
-
-    const currentLeft =
-      parseFloat(mySpaceShip.style.left) || map.clientWidth / 2;
-    const maxLeft = map.clientWidth - mySpaceShip.offsetWidth;
-
-    if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
-      event.preventDefault();
-    }
-
-    switch (event.key) {
-      case "ArrowLeft":
-        if (currentLeft - step >= 0) {
-          mySpaceShip.style.left = `${currentLeft - step}px`;
-        }
-        break;
-      case "ArrowRight":
-        if (currentLeft + step <= maxLeft) {
-          mySpaceShip.style.left = `${currentLeft + step}px`;
-        }
-        break;
-    }
-  });
-}
-
+// boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
+  // dt => delta time entre l'appel de la fonction et la derniere fois qu'elle a été appelé / 1000 pour conversion en ms
   const dt = (now - lastTime) / 1000;
+  // on reinitialise le moment ou la fonction a été appelé (qui deviendra la derniere fois qu'elle a été appelé au prochain appel O_o)
   lastTime = now;
-
+  // on lance la boucle de defilement du background dans le requestAnimationFrame
   scrollBackGround(now, map, lastTime - dt * 1000);
-
+  // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
+  updateMoveSpaceShip(map);
+  // recursive
   requestAnimationFrame(gameLoop);
 }
-
+// lancement de la boucle
 requestAnimationFrame(gameLoop);
