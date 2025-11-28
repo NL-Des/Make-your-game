@@ -13,7 +13,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  background-image: url("img/fond-ecran-space-invaders.png");
+  background-image: url("./img/fond-ecran-space-invaders.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -27,7 +27,7 @@ h1 {
 .game {
   width: 600px;
   height: 600px;
-  background-image: url("img/newbackgroundmap.png");
+  background-image: url("./img/newbackgroundmap.png");
   background-size: cover;
   border-radius: 10px;
   position: relative;
@@ -37,7 +37,7 @@ h1 {
 .my-spaceship {
   width: 100px;
   position: absolute;
-  bottom: 10px; /* Ajouté : colle en bas */
+  left: 50%; /* Ajouté : centre horizontalement */
 }
 .enemy-spaceship {
   object-fit: contain;
