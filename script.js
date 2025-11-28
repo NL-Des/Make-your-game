@@ -23,13 +23,10 @@ if (map) {
     posBackGroundImg += speed * dt; // déplace le fond vers le bas
 
     // Hauteur du fond pour le loop
-    const backGroundImgHeight = map.clientHeight;
-    if (posBackGroundImg >= backGroundImgHeight)
-      posBackGroundImg -= backGroundImgHeight;
-
+    const mapHeight = map.clientHeight;
     // Réinitialise quand on a scrollé d'une hauteur complète (boucle infinie)
-    if (posBackGroundImg >= backGroundImgHeight) {
-      posBackGroundImg -= backGroundImgHeight;
+    if (posBackGroundImg >= mapHeight) {
+      posBackGroundImg -= mapHeight;
     }
 
     // Applique la nouvelle position

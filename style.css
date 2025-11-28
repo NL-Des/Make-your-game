@@ -27,7 +27,7 @@ h1 {
 .game {
   width: 600px;
   height: 600px;
-  background-image: url("./img/fond-ecran-game.png");
+  background-image: url("img/seamlesscheck.png");
   background-size: cover;
   border-radius: 10px;
   position: relative;
