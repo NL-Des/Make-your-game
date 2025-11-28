@@ -23,13 +23,10 @@ if (map) {
     posBackGroundImg += speed * dt; // déplace le fond vers le bas
 
     // Hauteur du fond pour le loop
-    const backGroundImgHeight = map.clientHeight;
-    if (posBackGroundImg >= backGroundImgHeight)
-      posBackGroundImg -= backGroundImgHeight;
-
+    const mapHeight = map.clientHeight;
     // Réinitialise quand on a scrollé d'une hauteur complète (boucle infinie)
-    if (posBackGroundImg >= backGroundImgHeight) {
-      posBackGroundImg -= backGroundImgHeight;
+    if (posBackGroundImg >= mapHeight) {
+      posBackGroundImg -= mapHeight;
     }
 
     // Applique la nouvelle position
@@ -50,7 +47,7 @@ document.addEventListener("keydown", function (event) {
   const maxLeft = map.clientWidth - mySpaceShip.offsetWidth; // offsetWidth = contenu + padding gauche + padding droite + border gauche + border droite
 
   if (["ArrowLeft", "ArrowRight"].includes(event.key)) {
-    event.preventDefault();
+    event.preventDefault(); // annule le comportement par defaut des touche clavier dans le navigateur
   }
 
   switch (event.key) {
@@ -66,3 +63,14 @@ document.addEventListener("keydown", function (event) {
       break;
   }
 });
+
+function gameLoop(now) {
+  const dt = (now - lastTime) / 1000;
+  lastTime = now;
+
+  // fonction du scroll background
+  // fonction du movespaceship
+
+  requestAnimationFrame(gameLoop);
+}
+requestAnimationFrame(gameLoop);
