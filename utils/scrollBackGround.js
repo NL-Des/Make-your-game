@@ -15,6 +15,6 @@ export function scrollBackGround(now, map, lastTime) {
 
   // Applique la nouvelle position
   map.style.backgroundPosition = `center ${posBackGroundImg}px`;
-
-  return posBackGroundImg; // Retourne la nouvelle position pour la prochaine frame
+  // Retourne la nouvelle position pour la prochaine frame
+  return posBackGroundImg;
 }

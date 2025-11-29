@@ -10,7 +10,7 @@ export function createElementGame(map) {
 
   map.appendChild(imgEnemySpaceShips);
 
-  // Ton vaisseau
+  // Mon vaisseau
   const imgSpaceShip = document.createElement("img");
   imgSpaceShip.src = "./img/mySpaceShips.png";
   imgSpaceShip.alt = "my spaceship";
