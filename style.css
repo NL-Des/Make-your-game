@@ -19,11 +19,18 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
 }
-
 h1 {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  height: 15%;
 }
-
+.banner {
+  display: flex;
+  background: transparent;
+}
+.wicked {
+  width: auto;
+}
 .game {
   width: 600px;
   height: 600px;
@@ -32,6 +39,9 @@ h1 {
   border-radius: 10px;
   position: relative;
   border: 2px solid white;
+}
+.friendly {
+  width: auto;
 }
 
 .my-spaceship {
