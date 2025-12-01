@@ -1,5 +1,5 @@
 let posMySpaceShip = null;
-let keys = {left: false, right: false};
+export let keys = {left: false, right: false, space: false};
 
 export function initMoveSpaceShip(map) {
   // on verifie que le vaisseau a été crée

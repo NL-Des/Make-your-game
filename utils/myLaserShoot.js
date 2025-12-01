@@ -1,12 +1,23 @@
 import {colisionTester} from "./colisionTester.js";
 import {createExplosion} from "./createExplosion.js";
 import {createMyLaser, lasers} from "./createMyLaser.js";
+import {keys} from "./moveSpaceShip.js";
+import {initMoveSpaceShip} from "./moveSpaceShip.js";
+
+let lastShot = 0; // timestamp du dernier tir
+const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
 
 export function initMyLaserShoot(map) {
   document.addEventListener("keydown", function (event) {
     if (event.key === " ") {
       event.preventDefault();
-      createMyLaser(map);
+      keys.space = true;
+    }
+  });
+  document.addEventListener("keyup", function (event) {
+    if (event.key === " ") {
+      event.preventDefault();
+      keys.space = false;
     }
   });
 }
@@ -19,6 +30,14 @@ export function updateMyLaserShoot(map) {
   let enemySpaceShipsObj = null;
   let enemyRect = null;
   let enemyDestroyed = false;
+
+  if (keys.space) {
+    const now = Date.now();
+    if (now - lastShot >= cooldown) {
+      lastShot = now;
+      createMyLaser(map);
+    }
+  }
 
   if (enemySpaceShip) {
     enemyRect = enemySpaceShip.getBoundingClientRect();
