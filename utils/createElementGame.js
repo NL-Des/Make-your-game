@@ -5,7 +5,7 @@ export function createElementGame(map) {
   imgEnemySpaceShips.alt = "enemy spaceship";
   imgEnemySpaceShips.className = "enemy-spaceship";
   imgEnemySpaceShips.style.position = "absolute";
-  imgEnemySpaceShips.style.top = "0";
+  imgEnemySpaceShips.style.top = "10";
   imgEnemySpaceShips.style.left = "50%";
 
   map.appendChild(imgEnemySpaceShips);

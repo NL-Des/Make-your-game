@@ -1,44 +1,36 @@
-let lasers = [];
+import {colisionTester} from "./colisionTester.js";
+import {createExplosion} from "./createExplosion.js";
+import {createMyLaser, lasers} from "./createMyLaser.js";
 
 export function initMyLaserShoot(map) {
   document.addEventListener("keydown", function (event) {
     if (event.key === " ") {
       event.preventDefault();
-      createLaser(map);
+      createMyLaser(map);
     }
-  });
-}
-function createLaser(map) {
-  const mySpaceShip = document.querySelector(".my-spaceship");
-  if (!mySpaceShip) return;
-
-  const laser = document.createElement("img");
-  laser.src = "./img/laser-vert.png";
-  laser.alt = "my laser shoot";
-  laser.className = "laser-shoot";
-  laser.style.position = "absolute";
-  laser.style.width = "4px";
-  laser.style.height = "30px";
-
-  const shipLeft = parseFloat(mySpaceShip.style.left);
-  const shipBottom = parseFloat(mySpaceShip.style.bottom);
-
-  // on se place a gauche du vaisseau on ajoute la moitié du vaisseau pour faire le point de depart du laser (son coté gauche)
-  // donc on retire la moitié de l'epaisseur du laser pour etre au milieu
-  laser.style.left = shipLeft + mySpaceShip.offsetWidth / 2 - 2 + "px";
-  laser.style.bottom = shipBottom + mySpaceShip.offsetHeight + "px";
-
-  map.appendChild(laser);
-
-  lasers.push({
-    element: laser,
-    bottom: mySpaceShip.offsetHeight,
   });
 }
 
 // Mise a jour de la position a chaque requestAnimationFrame
 export function updateMyLaserShoot(map) {
+  const enemySpaceShip = document.querySelector(".enemy-spaceship");
+  const mapRect = map.getBoundingClientRect();
   const speed = 10;
+  let enemySpaceShipsObj = null;
+  let enemyRect = null;
+  let enemyDestroyed = false;
+
+  if (enemySpaceShip) {
+    enemyRect = enemySpaceShip.getBoundingClientRect();
+    enemySpaceShipsObj = {
+      enemyRect: enemySpaceShip.getBoundingClientRect(),
+      posX: enemyRect.left - mapRect.left,
+      posY: enemyRect.top - mapRect.top,
+      width: enemySpaceShip.offsetWidth,
+      height: enemySpaceShip.offsetHeight,
+    };
+  }
+
   // on commence par la fin pour ne pas avoir de probleme d'index lors de la suppression d'element (ne pas sauter d'index)
   for (let i = lasers.length - 1; i >= 0; i--) {
     const laser = lasers[i];
@@ -47,6 +39,27 @@ export function updateMyLaserShoot(map) {
     laser.bottom = laser.bottom + speed;
     laser.element.style.bottom = laser.bottom + "px"; // on utilise le point de reference du bas pour appliquer le deplacement
 
+    // Pour gerer la collision on ne prend en compte le laser que si il peut entrer en collision avec quelque chose
+    // Obtenir la position actuelle du laser
+    if (enemySpaceShipsObj && !enemyDestroyed) {
+      const laserRect = laser.element.getBoundingClientRect();
+      const myLaserShootObj = {
+        posX: laserRect.left - mapRect.left,
+        posY: laserRect.top - mapRect.top,
+        width: 4,
+        height: 30,
+      };
+
+      // en cas de collision :
+      if (colisionTester(enemySpaceShipsObj, myLaserShootObj)) {
+        createExplosion(map, enemyRect, mapRect);
+        enemySpaceShip.remove();
+        laser.element.remove();
+        lasers.splice(i, 1);
+        enemyDestroyed = true;
+        continue;
+      }
+    }
     // comme le point de reference est le bas du laser on fait la hauteur de lecran - la longueur du laser
     if (laser.bottom > map.clientHeight - 30) {
       // on supprime l'element du DOM

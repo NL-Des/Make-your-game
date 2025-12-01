@@ -53,9 +53,9 @@ h1 {
 }
 .enemy-spaceship {
   object-fit: contain;
-  width: 100px;
+  width: 60px;
   position: absolute;
-  top: 0; /* Ajouté : colle en bas */
+  top: 10px;
   left: 50%; /* Ajouté : centre horizontalement */
   transform: translateX(-50%); /* Ajouté : ajustement du centrage */
 }

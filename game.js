@@ -4,6 +4,7 @@ import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 
 const map = document.querySelector(".game");
+const enemySpaceShips = document.querySelector("enemy-spaceship");
 let lastTime = performance.now();
 // on initialise la map et le vaisseau
 createElementGame(map);
@@ -20,8 +21,9 @@ function gameLoop(now) {
   // on lance la boucle de defilement du background dans le requestAnimationFrame
   scrollBackGround(now, map, lastTime - dt * 1000);
   // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
-  updateMoveSpaceShip(map);
   updateMyLaserShoot(map);
+  updateMoveSpaceShip(map);
+
   // recursive
   requestAnimationFrame(gameLoop);
 }

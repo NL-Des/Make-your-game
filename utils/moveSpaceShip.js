@@ -52,4 +52,5 @@ export function updateMoveSpaceShip(map) {
   }
 
   mySpaceShip.style.left = posMySpaceShip + "px";
+  return mySpaceShip;
 }
