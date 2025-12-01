@@ -9,6 +9,14 @@ let lastTime = 0;
 
 const inGameDisplay = new InGameDisplay(document.body);
 
+// Test de la disparition des coeurs
+document.addEventListener("keydown", (e) => {
+  console.log("Touche pressée :", e.key);
+  if (e.key.toLowerCase() === "l") {
+    onEnemyDestroyed();
+  }
+});
+
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
 // on initialise la map et le vaisseau
@@ -16,6 +24,15 @@ createElementGame(map);
 // on initialise la position du vaisseau et on ecoute les touches gauche et droite
 initMoveSpaceShip(map);
 initMyLaserShoot(map);
+}
+
+// Test de la disparition des coeurs
+export function onEnemyDestroyed() {
+  inGameDisplay.loseLife();
+
+  if (inGameDisplay.isDead()) {
+    endGame();
+  }
 }
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame

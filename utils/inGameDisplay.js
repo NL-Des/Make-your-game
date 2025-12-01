@@ -11,6 +11,19 @@ export class InGameDisplay {
 
     this.startTime = null; // startTime : servira à stocker le moment où le jeu commence (horodatage de départ)
     this.gameDuration = 0; // gameDuration : servira à stocker le temps écoulé depuis le début du jeu.
+
+    this.livesContainer = document.createElement("div");
+    this.livesContainer.id = "lives";
+    parent.appendChild(this.livesContainer);
+
+    this.maxLives = 3;
+    this.currentLives = 3;
+
+    // Paths vers tes images
+    this.heartFull = "/img/coeur.png";
+    this.heartEmpty = "/img/coeurVide.png";
+
+    this.renderLives();
   }
 
   // enregistre le moment exact où le jeu commence
@@ -24,5 +37,33 @@ export class InGameDisplay {
       this.gameDuration = ((currentTime - this.startTime) / 1000).toFixed(1);
       this.timer.textContent = `Time : ${this.gameDuration}s`;
     }
+  }
+
+  renderLives() {
+  this.livesContainer.innerHTML = "";
+
+  for (let i = 0; i < this.maxLives; i++) {
+    const heart = document.createElement("img");
+    if (i < this.currentLives) {
+      heart.src = this.heartFull;
+      heart.classList.add("heart-full");
+    } else {
+      heart.src = this.heartEmpty;
+      heart.classList.add("heart-empty");
+    }
+    this.livesContainer.appendChild(heart);
+  }
+}
+
+
+  loseLife() {
+    if (this.currentLives > 0) {
+      this.currentLives--;
+      this.renderLives();
+    }
+  }
+
+  isDead() {
+    return this.currentLives <= 0;
   }
 }
