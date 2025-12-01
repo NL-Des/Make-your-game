@@ -4,12 +4,16 @@ import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 
 const map = document.querySelector(".game");
-let lastTime = performance.now();
+let lastTime = 0;
+
+// Initialisation du jeu sans lancer la boucle
+function initGame() {
 // on initialise la map et le vaisseau
 createElementGame(map);
 // on initialise la position du vaisseau et on ecoute les touches gauche et droite
 initMoveSpaceShip(map);
 initMyLaserShoot(map);
+}
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
@@ -25,5 +29,15 @@ function gameLoop(now) {
   // recursive
   requestAnimationFrame(gameLoop);
 }
-// lancement de la boucle
-requestAnimationFrame(gameLoop);
+
+document.getElementById("start-btn").addEventListener("click", () => {
+  // retirer la popup
+  document.getElementById("start-popup").style.display = "none";
+
+  // initialiser le jeu
+  initGame();
+
+  // démarrer la boucle
+  lastTime = performance.now();
+  requestAnimationFrame(gameLoop);
+});
