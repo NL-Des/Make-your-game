@@ -8,7 +8,7 @@ export function createExplosion(map, enemyRect, mapRect) {
   explosion.style.position = "absolute";
   explosion.style.width = "60px";
   explosion.style.height = "60px";
-  explosion.style.top = enemyRect.top - mapRect.top.posY + "px";
+  explosion.style.top = enemyRect.top - mapRect.top + "px";
   explosion.style.left = enemyRect.left - mapRect.left + "px";
 
   map.appendChild(explosion);
