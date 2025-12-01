@@ -2,7 +2,6 @@ import {colisionTester} from "./colisionTester.js";
 import {createExplosion} from "./createExplosion.js";
 import {createMyLaser, lasers} from "./createMyLaser.js";
 import {keys} from "./moveSpaceShip.js";
-import {initMoveSpaceShip} from "./moveSpaceShip.js";
 
 let lastShot = 0; // timestamp du dernier tir
 const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
