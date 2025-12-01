@@ -2,9 +2,12 @@ import {scrollBackGround} from "./utils/scrollBackGround.js";
 import {createElementGame} from "./utils/createElementGame.js";
 import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
+import { InGameDisplay } from "./utils/inGameDisplay.js";
 
 const map = document.querySelector(".game");
 let lastTime = 0;
+
+const inGameDisplay = new InGameDisplay(document.body);
 
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
@@ -26,6 +29,9 @@ function gameLoop(now) {
   // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
   updateMoveSpaceShip(map);
   updateMyLaserShoot(map);
+
+  inGameDisplay.update(now); // Mise à jour du timer
+
   // recursive
   requestAnimationFrame(gameLoop);
 }
@@ -36,6 +42,9 @@ document.getElementById("start-btn").addEventListener("click", () => {
 
   // initialiser le jeu
   initGame();
+
+  // démarrer le timer
+  inGameDisplay.start();
 
   // démarrer la boucle
   lastTime = performance.now();

@@ -99,3 +99,17 @@ footer {
   min-width: 200px;
   min-height: 60px;
 }
+
+#timer {
+  position: absolute;
+  top: 16%;
+  left: 63%;
+  transform: translateX(-50%);
+  color: white;
+  font-family: "Arial", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 5px #fff, 0 0 10px #0ff;
+  z-index: 50;
+}
+
