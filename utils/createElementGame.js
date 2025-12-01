@@ -1,5 +1,5 @@
 export function createElementGame(map) {
-  // Ennemi 
+  // Enemy
 
   const numberOfEnemies = 5;
   const spacing = 100;
