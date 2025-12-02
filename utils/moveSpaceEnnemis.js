@@ -7,41 +7,46 @@ const step = 50;           // déplacement horizontal
 const stepDown = 30;       // déplacement vertical
 const timeToMove = 0.5;    // 0.5 secondes (car dt est en secondes)
 let timeSinceLastMove = 0;
-let direction = 1;         // 1 = droite, -1 = gauche
+let direction = true;         // true = droite, false = gauche
 
 export function MoveEnnemy(map, dt) {
     timeSinceLastMove += dt;
 
-    // Si
+    // Si nous sommes pas au-dessus du délais, en attente.
     if (timeSinceLastMove < timeToMove) return;
 
-    // ✅ Réinitialiser le compteur après le mouvement
+    // Réinitialisation du compteur après le mouvement
     timeSinceLastMove = 0;
 
     const mySquadronOfEnnemy = document.querySelectorAll(".enemy-spaceship");
-    if (!mySquadronOfEnnemy.length) return;
-
     let touchBorder = false;
 
+    // Détection de la position des ennemis.
     mySquadronOfEnnemy.forEach(enemy => {
-        const posX = enemy.offsetLeft;
-        if (posX + enemy.offsetWidth >= window.innerWidth || posX <= 0) {
+        const rect = enemy.getBoundingClientRect();
+        
+        // Détection/Vérification des bords.
+        if (rect.right >= window.innerWidth || rect.left <= 0) {
             touchBorder = true;
         }
     });
 
-    if (touchBorder) {
+    // Saut de ligne vers le bas quand les ennemis rencontrent le bord de la map.
+    if(touchBorder) {
         mySquadronOfEnnemy.forEach(enemy => {
             enemy.style.top = (enemy.offsetTop + stepDown) + "px";
-            
-            if (enemy.offsetTop + enemy.offsetHeight >= window.innerHeight) {
-                console.log("Game Over!");
-            }
-        });
-        direction *= -1;
-    } else {
+        })
+        direction === true ? direction = false : direction = true;
+    }
+
+    // Mouvement perpétuel des ennemis.
+    if (direction) { // Si positif, va à droite.
         mySquadronOfEnnemy.forEach(enemy => {
-            enemy.style.left = (enemy.offsetLeft + step * direction) + "px";
-        });
+            enemy.style.left = (enemy.offsetLeft + step) + "px";
+        })
+    } else if (!direction) { // Négatif, va à gauche.
+        mySquadronOfEnnemy.forEach(enemy => {
+            enemy.style.left = (enemy.offsetLeft - step) + "px";
+        }) 
     }
 }
