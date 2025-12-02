@@ -19,6 +19,7 @@ export function MoveEnnemy(map, dt) {
     timeSinceLastMove = 0;
 
     const mySquadronOfEnnemy = document.querySelectorAll(".enemy-spaceship");
+    
     let touchBorder = false;
 
     // Détection de la position des ennemis.
@@ -39,14 +40,24 @@ export function MoveEnnemy(map, dt) {
         direction === true ? direction = false : direction = true;
     }
 
+    //posEnemySpaceShip = parseFloat(mySpaceShip.style.left);
+    //const maxLeft = map.clientWidth - mySpaceShip.offsetWidth;
+
     // Mouvement perpétuel des ennemis.
     if (direction) { // Si positif, va à droite.
         mySquadronOfEnnemy.forEach(enemy => {
             enemy.style.left = (enemy.offsetLeft + step) + "px";
         })
+/*     if (direction && posEnemySpaceShip - step >= 0) {
+        posEnemySpaceShip = posEnemySpaceShip - step;
+    } */
     } else if (!direction) { // Négatif, va à gauche.
         mySquadronOfEnnemy.forEach(enemy => {
             enemy.style.left = (enemy.offsetLeft - step) + "px";
-        }) 
+        })
+/*         if (!direction && posEnemySpaceShip + step <= maxLeft) {
+            posEnemySpaceShip = posEnemySpaceShip + step;
+        } */
     }
+//mySpaceShip.style.left = posEnemySpaceShip + "px";
 }
