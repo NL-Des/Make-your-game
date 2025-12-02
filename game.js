@@ -17,6 +17,14 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Test des scores
+document.addEventListener("keydown", (e) => {
+  if (e.key === "a") inGameDisplay.addScore(10);
+  if (e.key === "b") inGameDisplay.addScore(20);
+  if (e.key === "c") inGameDisplay.addScore(30);
+});
+
+
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
 // on initialise la map et le vaisseau

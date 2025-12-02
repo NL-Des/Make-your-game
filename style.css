@@ -133,4 +133,16 @@ footer {
   object-fit: contain;
 }
 
+#score {
+  position : absolute;
+  top : 16%;
+  left : 38%;
+  transform: translateX(-50%);
+  color: white;
+  font-family: "Arial", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 5px #fff, 0 0 10px #0ff;
+  z-index: 50;
+}
 

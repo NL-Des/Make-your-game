@@ -12,6 +12,7 @@ export class InGameDisplay {
     this.startTime = null; // startTime : servira à stocker le moment où le jeu commence (horodatage de départ)
     this.gameDuration = 0; // gameDuration : servira à stocker le temps écoulé depuis le début du jeu.
 
+    // Création du conteneur pour afficher les vies
     this.livesContainer = document.createElement("div");
     this.livesContainer.id = "lives";
     parent.appendChild(this.livesContainer);
@@ -19,11 +20,17 @@ export class InGameDisplay {
     this.maxLives = 3;
     this.currentLives = 3;
 
-    // Paths vers tes images
     this.heartFull = "/img/coeur.png";
     this.heartEmpty = "/img/coeurVide.png";
 
     this.renderLives();
+
+    this.score = document.createElement("div");
+    this.score.id = "score";
+    this.score.textContent = "Score : 0";
+    parent.appendChild(this.score);
+
+    this.currentScore = 0;
   }
 
   // enregistre le moment exact où le jeu commence
@@ -55,7 +62,6 @@ export class InGameDisplay {
   }
 }
 
-
   loseLife() {
     if (this.currentLives > 0) {
       this.currentLives--;
@@ -66,4 +72,14 @@ export class InGameDisplay {
   isDead() {
     return this.currentLives <= 0;
   }
+
+  renderScore() {
+  this.score.textContent = "Score : " + this.currentScore;
+}
+
+  addScore(points) {
+  this.currentScore += points;
+  this.renderScore();
+}
+
 }
