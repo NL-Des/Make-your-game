@@ -1,5 +1,5 @@
 export function initMoveEnnemy(map) {
-    // On vérifie que le vaisseau existe.
+    // On vérifie que les vaisseaux existent.
     const mySquadronOfEnnemy = document.querySelectorAll(".enemy-spaceship");
     if (!mySquadronOfEnnemy) return;
 
@@ -8,39 +8,44 @@ export function initMoveEnnemy(map) {
 
 export function MoveEnnemy(map) {
     const mySquadronOfEnnemy = document.querySelectorAll(".enemy-spaceship");
-    if (!mySquadronOfEnnemy) return;
+    if (!mySquadronOfEnnemy.length) return;
 
-    // Déplacement en pixel toutes les trois secondes.
-    const step = 50;
-    const timeToMove = 3000;
-    
-    let time = Date.now();
-    let direction = 1; // Positif à droite(1), négatif à gauche(-1).
-    let stepDow = 0;
-    
-    // Boucle de déplacement automatisée.
-    for (let i = 0; numberOfEnemies !== 0; i++) {
-        // Si il s'est passé plus de trois secondes depuis le dernier "time".
-        let testTime = Date.now();
-        if((testTime = Date.now()) > (time+timeToMove))
-            time = Date.now() // Réinitialisation du "time".
+    const step = 50;       // déplacement horizontal
+    const stepDown = 30;   // déplacement vertical
+    const timeToMove = 500;
 
-            // Déclenchement du déplacement
+    let direction = 1; // 1 = droite, -1 = gauche
 
-                // Else Si l'ennemi le plus à droite touche le bord de la map, on descend d'une ligne.
-                    // direction = -1
-                    if (posMySquadronOfEnnemy > window.innerWidth - posMySquadronOfEnnemy.offsetWidth || posMySquadronOfEnnemy < 0) {
-                        direction = -1;
-                        stepDow = -30;
-                    }
+    setInterval(() => {
+        let touchBorder = false;
 
-                // Else Si l'ennemi le plus à gauche touche le bord de la map, on descend d'une ligne.
-                    // direction = 1
-                    if (posMySquadronOfEnnemy > window.innerWidth - posMySquadronOfEnnemy.offsetWidth || posMySquadronOfEnnemy < 0) {
-                        direction = 1;
-                        stepDow = -30;
-                    }
-                // Si "direction" Négatif. Déplacement à gauche. // Si "direction" Positif. Déplacement à droite.
-                posMySquadronOfEnnemy += direction ? step : -step;
-    }
+        // Vérifier si un ennemi touche un bord
+        mySquadronOfEnnemy.forEach(enemy => {
+            const posX = enemy.offsetLeft;
+            if (posX + enemy.offsetWidth >= window.innerWidth || posX <= 0) {
+                touchBorder = true;
+            }
+        });
+
+    // Si les ennemis touchent le bas de la map.
+    mySquadronOfEnnemy.forEach(enemy => {
+        if (enemy.offsetTop + enemy.offsetHeight >= window.innerHeight) {
+            clearInterval(intervalId);
+            alert("Game Over!");
+        }
+    });
+
+        if (touchBorder) {
+            // Descendre d'une ligne et inverser la direction
+            mySquadronOfEnnemy.forEach(enemy => {
+                enemy.style.top = (enemy.offsetTop + stepDown) + "px";
+            });
+            direction *= -1;
+        } else {
+            // Déplacement horizontal
+            mySquadronOfEnnemy.forEach(enemy => {
+                enemy.style.left = (enemy.offsetLeft + step * direction) + "px";
+            });
+        }
+    }, timeToMove);
 }
