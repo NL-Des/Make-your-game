@@ -148,3 +148,22 @@ footer {
   z-index: 50;
 }
 
+#defeat-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  z-index: 9999;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: flex;
+}

@@ -25,6 +25,7 @@ export class InGameDisplay {
 
     this.renderLives();
 
+    // Création du conteneur pour afficher le score
     this.score = document.createElement("div");
     this.score.id = "score";
     this.score.textContent = "Score : 0";
@@ -46,6 +47,7 @@ export class InGameDisplay {
     }
   }
 
+  // Affichage des coeurs
   renderLives() {
   this.livesContainer.innerHTML = "";
 
@@ -62,6 +64,7 @@ export class InGameDisplay {
   }
 }
 
+  // Perte d'une vie
   loseLife() {
     if (this.currentLives > 0) {
       this.currentLives--;
@@ -69,14 +72,17 @@ export class InGameDisplay {
     }
   }
 
+  // Perdu si on arrive à 0 coeur
   isDead() {
     return this.currentLives <= 0;
   }
 
+  // Affichage du score à jour
   renderScore() {
   this.score.textContent = "Score : " + this.currentScore;
 }
 
+// Ajout du nombre de point au currentScore
   addScore(points) {
   this.currentScore += points;
   this.renderScore();

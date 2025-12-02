@@ -35,14 +35,20 @@ initMoveSpaceShip(map);
 initMyLaserShoot(map);
 }
 
-// Test de la disparition des coeurs
+// Test de la disparition des coeurs + game over
 export function onEnemyDestroyed() {
   inGameDisplay.loseLife();
 
   if (inGameDisplay.isDead()) {
+    const popup = document.getElementById('defeat-popup');
+    if (popup) {
+      popup.classList.remove("hidden");
+      popup.classList.add("visible");
+    }
     endGame();
   }
 }
+
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
