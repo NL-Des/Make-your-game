@@ -41,7 +41,7 @@ export function updateMyLaserShoot(map) {
   if (enemySpaceShip) {
     enemyRect = enemySpaceShip.getBoundingClientRect();
     enemySpaceShipsObj = {
-      enemyRect: enemySpaceShip.getBoundingClientRect(),
+      enemyRect: enemyRect,
       posX: enemyRect.left - mapRect.left,
       posY: enemyRect.top - mapRect.top,
       width: enemySpaceShip.offsetWidth,
