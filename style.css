@@ -30,7 +30,9 @@ h1 {
 }
 .wicked {
   width: auto;
+  margin-top: -15px;
 }
+
 .game {
   width: 600px;
   height: 600px;
@@ -45,15 +47,15 @@ h1 {
 }
 
 .my-spaceship {
-  width: 100px;
+  width: 60px;
   position: absolute;
   left: 50%; /* Ajouté : centre horizontalement */
 }
 .enemy-spaceship {
   object-fit: contain;
-  width: 100px;
+  width: 60px;
   position: absolute;
-  top: 0; /* Ajouté : colle en bas */
+  top: 10px;
   left: 50%; /* Ajouté : centre horizontalement */
   transform: translateX(-50%); /* Ajouté : ajustement du centrage */
 }
