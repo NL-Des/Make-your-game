@@ -52,6 +52,7 @@ export function onEnemyDestroyed() {
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
+  if (!gameRunning) return;
   // dt => delta time entre l'appel de la fonction et la derniere fois qu'elle a été appelé / 1000 pour conversion en ms
   const dt = (now - lastTime) / 1000;
   // on reinitialise le moment ou la fonction a été appelé (qui deviendra la derniere fois qu'elle a été appelé au prochain appel O_o)
@@ -83,3 +84,34 @@ document.getElementById("start-btn").addEventListener("click", () => {
   lastTime = performance.now();
   requestAnimationFrame(gameLoop);
 });
+
+
+let gameRunning = true;
+
+export function endGame() {
+  // Stopper la boucle du jeu
+  gameRunning = false;
+
+  // Affichage du Game Over avec score et temps
+  const popup = document.getElementById('defeat-popup');
+  if (popup) {
+    popup.innerHTML = `
+    <div class="game-over-content">
+      <h1>GAME OVER</h1>
+      <p>Score: ${inGameDisplay.currentScore}</p>
+      <p>Time: ${inGameDisplay.gameDuration}s</p>
+      <button id="restart-btn">Restart</button>
+    </div>
+    `;
+    popup.classList.remove("hidden");
+    popup.classList.add("visible");
+  }
+}
+
+const restartBtn = document.getElementById("restart-btn");
+if (restartBtn) {
+  restartBtn.addEventListener("click", () => {
+    location.reload();
+  });
+}
+
