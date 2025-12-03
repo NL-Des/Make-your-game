@@ -3,8 +3,8 @@ export function initMoveEnnemy(map) {
     if (!mySquadronOfEnnemy.length) return console.warn("Aucun vaisseau ennemi trouvé");
 }
 
-const speed = 100;         // déplacement horizontal en px/s
-const stepDown = 30;       // déplacement vertical
+const speed = 50;         // déplacement horizontal en px/s
+const stepDown = 30;       // déplacement vertical en px
 let direction = true;      // true = droite, false = gauche
 
 export function MoveEnnemy(map, dt) {
@@ -25,7 +25,8 @@ export function MoveEnnemy(map, dt) {
     // Saut de ligne quand le bord de la map est touché.
     if(touchBorder) {
         mySquadronOfEnnemy.forEach(enemy => {
-            enemy.style.top = (enemy.offsetTop + stepDown) + "px";
+            enemy.style.top = (enemy.offsetTop + stepDown) + "px"; // Saut de ligne
+            enemy.style.left = (enemy.offsetLeft + 1 * (direction ? -1 : 1)) + "px"; // Décalage d'un pixel pour éviter que sa reste collé.
         });
         direction = !direction;
     }
