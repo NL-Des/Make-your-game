@@ -26,15 +26,15 @@ export function MoveEnnemy(map, dt) {
     let touchBorder = false;
 
 // Détection de la position des ennemis.
-mySquadronOfEnnemy.forEach(enemy => {
-    const rect = enemy.getBoundingClientRect();
-    const mapRect = map.getBoundingClientRect();
-    
-    // Détection/Vérification des bords de la map
-    if (rect.right >= mapRect.right || rect.left <= mapRect.left) {
-        touchBorder = true;
-    }
-});
+    mySquadronOfEnnemy.forEach(enemy => {
+        const rect = enemy.getBoundingClientRect();
+        const mapRect = map.getBoundingClientRect();
+        
+        // Détection/Vérification des bords de la map
+        if (rect.right > mapRect.right - (enemy.offsetWidth/2) || rect.left < mapRect.left + (enemy.offsetWidth/2)) {
+            touchBorder = true;
+        }
+    });
 
     // Saut de ligne vers le bas quand les ennemis rencontrent le bord de la map.
     if(touchBorder) {
