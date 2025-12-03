@@ -2,6 +2,7 @@ import {colisionTester} from "./colisionTester.js";
 import {createExplosion} from "./createExplosion.js";
 import {createMyLaser, lasers} from "./createMyLaser.js";
 import {keys} from "./moveSpaceShip.js";
+import {soundManager} from "./sounds.js";
 
 let lastShot = 0; // timestamp du dernier tir
 const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
@@ -35,13 +36,14 @@ export function updateMyLaserShoot(map) {
     if (now - lastShot >= cooldown) {
       lastShot = now;
       createMyLaser(map);
+      soundManager.play("laser");
     }
   }
 
   if (enemySpaceShip) {
     enemyRect = enemySpaceShip.getBoundingClientRect();
     enemySpaceShipsObj = {
-      enemyRect: enemySpaceShip.getBoundingClientRect(),
+      enemyRect: enemyRect,
       posX: enemyRect.left - mapRect.left,
       posY: enemyRect.top - mapRect.top,
       width: enemySpaceShip.offsetWidth,
@@ -71,6 +73,7 @@ export function updateMyLaserShoot(map) {
       // en cas de collision :
       if (colisionTester(enemySpaceShipsObj, myLaserShootObj)) {
         createExplosion(map, enemyRect, mapRect);
+        soundManager.play("explosion");
         enemySpaceShip.remove();
         laser.element.remove();
         lasers.splice(i, 1);

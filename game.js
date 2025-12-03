@@ -2,15 +2,22 @@ import {scrollBackGround} from "./utils/scrollBackGround.js";
 import {createElementGame} from "./utils/createElementGame.js";
 import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
+import {soundManager} from "./utils/sounds.js";
 
 const map = document.querySelector(".game");
-const enemySpaceShips = document.querySelector("enemy-spaceship");
-let lastTime = performance.now();
+let lastTime = null;
 // on initialise la map et le vaisseau
 createElementGame(map);
 // on initialise la position du vaisseau et on ecoute les touches gauche et droite
 initMoveSpaceShip(map);
 initMyLaserShoot(map);
+document.addEventListener(
+  "click",
+  function () {
+    soundManager.playBackground();
+  },
+  {once: true}
+);
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {

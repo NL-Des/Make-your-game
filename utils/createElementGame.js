@@ -1,6 +1,6 @@
 export function createElementGame(map) {
   // Ennemi
-  const imgEnemySpaceShips = document.createElement("img");
+  let imgEnemySpaceShips = document.createElement("img");
   imgEnemySpaceShips.src = "./img/enemySpaceShips.png";
   imgEnemySpaceShips.alt = "enemy spaceship";
   imgEnemySpaceShips.className = "enemy-spaceship";
