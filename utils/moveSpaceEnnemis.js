@@ -19,18 +19,22 @@ export function MoveEnnemy(map, dt) {
     timeSinceLastMove = 0;
 
     const mySquadronOfEnnemy = document.querySelectorAll(".enemy-spaceship");
-    
+
+    //posEnemySpaceShip = parseFloat(mySquadronOfEnnemy.style.left);
+    //const maxLeft = map.clientWidth - mySquadronOfEnnemy.offsetWidth;
+
     let touchBorder = false;
 
-    // Détection de la position des ennemis.
-    mySquadronOfEnnemy.forEach(enemy => {
-        const rect = enemy.getBoundingClientRect();
-        
-        // Détection/Vérification des bords.
-        if (rect.right >= window.innerWidth || rect.left <= 0) {
-            touchBorder = true;
-        }
-    });
+// Détection de la position des ennemis.
+mySquadronOfEnnemy.forEach(enemy => {
+    const rect = enemy.getBoundingClientRect();
+    const mapRect = map.getBoundingClientRect();
+    
+    // Détection/Vérification des bords de la map
+    if (rect.right >= mapRect.right || rect.left <= mapRect.left) {
+        touchBorder = true;
+    }
+});
 
     // Saut de ligne vers le bas quand les ennemis rencontrent le bord de la map.
     if(touchBorder) {
@@ -40,24 +44,15 @@ export function MoveEnnemy(map, dt) {
         direction === true ? direction = false : direction = true;
     }
 
-    //posEnemySpaceShip = parseFloat(mySpaceShip.style.left);
-    //const maxLeft = map.clientWidth - mySpaceShip.offsetWidth;
-
     // Mouvement perpétuel des ennemis.
     if (direction) { // Si positif, va à droite.
         mySquadronOfEnnemy.forEach(enemy => {
             enemy.style.left = (enemy.offsetLeft + step) + "px";
         })
-/*     if (direction && posEnemySpaceShip - step >= 0) {
-        posEnemySpaceShip = posEnemySpaceShip - step;
-    } */
+
     } else if (!direction) { // Négatif, va à gauche.
         mySquadronOfEnnemy.forEach(enemy => {
             enemy.style.left = (enemy.offsetLeft - step) + "px";
         })
-/*         if (!direction && posEnemySpaceShip + step <= maxLeft) {
-            posEnemySpaceShip = posEnemySpaceShip + step;
-        } */
     }
-//mySpaceShip.style.left = posEnemySpaceShip + "px";
 }
