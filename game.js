@@ -2,6 +2,7 @@ import {scrollBackGround} from "./utils/scrollBackGround.js";
 import {createElementGame} from "./utils/createElementGame.js";
 import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
+import {initMoveEnnemy, MoveEnnemy} from "./utils/moveSpaceEnnemis.js";
 import {soundManager} from "./utils/sounds.js";
 
 const map = document.querySelector(".game");
@@ -11,6 +12,9 @@ createElementGame(map);
 // on initialise la position du vaisseau et on ecoute les touches gauche et droite
 initMoveSpaceShip(map);
 initMyLaserShoot(map);
+
+// Initialisation du mouvement des vaisseaux ennemis.
+initMoveEnnemy(map);
 document.addEventListener(
   "click",
   function () {
@@ -30,7 +34,8 @@ function gameLoop(now) {
   // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
   updateMyLaserShoot(map);
   updateMoveSpaceShip(map);
-
+  updateMyLaserShoot(map);
+  MoveEnnemy(map, dt);
   // recursive
   requestAnimationFrame(gameLoop);
 }
