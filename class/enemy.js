@@ -1,0 +1,68 @@
+export class Enemy {
+  constructor(x, y, map) {
+    this.x = x;
+    this.y = y;
+    this.width = 50;
+    this.height = 50;
+    this.hp = 1;
+    this.isAlive = true;
+    this.map = map;
+
+    this.element = document.createElement("img");
+    this.element.src = "../img/enemySpaceShips1.png";
+    this.element.alt = "enemy spaceship 1pdv";
+    this.element.className = "enemy-spaceship1";
+    this.element.style.position = "absolute";
+    this.element.style.left = `${x}px`;
+    this.element.style.top = `${y}px`;
+    this.element.style.width = `${this.width}px`;
+    this.element.style.height = `${this.height}px`;
+
+    map.appendChild(this.element);
+  }
+  // mettre a jour la position
+  updatePosition(x, y) {
+    this.x = x;
+    this.y = y;
+    this.element.style.left = `${x}px`;
+    this.element.style.top = `${y}px`;
+  }
+  // Récupérer les dimensions pour collision laser et bordure de map
+  getBoundingBox() {
+    return {
+      left: this.x,
+      right: this.x + this.width,
+      top: this.y,
+      bottom: this.y + this.height,
+      width: this.width,
+      height: this.height,
+    };
+  }
+
+  takeDamage() {
+    this.hp -= 1;
+    if (this.hp <= 0) {
+      this.destroy();
+    }
+  }
+  destroy() {
+    this.isAlive = false;
+    const explosion = document.createElement("img");
+    explosion.src = "../img/explosion.png";
+    explosion.alt = "explosion";
+    explosion.className = "explosion";
+    explosion.style.position = "absolute";
+    explosion.style.width = "60px";
+    explosion.style.height = "60px";
+
+    explosion.style.left = `${this.x - 5}px`;
+    explosion.style.top = `${this.y - 5}px`;
+
+    this.map.appendChild(explosion);
+    this.element.remove();
+
+    setTimeout(() => {
+      explosion.remove();
+    }, 300);
+  }
+}

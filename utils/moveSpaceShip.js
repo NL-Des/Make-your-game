@@ -5,8 +5,6 @@ export function initMoveSpaceShip(map) {
   // on verifie que le vaisseau a été crée
   const mySpaceShip = document.querySelector(".my-spaceship");
   if (!mySpaceShip) return;
-  // on recupere la position du vaisseau
-  posMySpaceShip = parseFloat(mySpaceShip.style.left);
 
   // on recupere l'evenement sur une touche gauche ou droite quand on appuie
   document.addEventListener("keydown", function (event) {
@@ -37,6 +35,8 @@ export function initMoveSpaceShip(map) {
 export function updateMoveSpaceShip(map) {
   const mySpaceShip = document.querySelector(".my-spaceship");
   if (!mySpaceShip) return;
+
+  posMySpaceShip = parseFloat(mySpaceShip.style.left || 0);
 
   // deplacement en pixel (relancer par requestAnimationFrame toute les 16ms (60 fois par seconde))
   const step = 5;

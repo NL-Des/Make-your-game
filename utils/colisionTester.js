@@ -1,12 +1,12 @@
 // Détection AABB (Axis-Aligned Bounding Box)
 // Collision = les rectangles se chevauchent
-export function colisionTester(enemySpaceShipsObj, myLaserShootObj) {
+export function colisionTester(enemy, myLaserShootObj) {
   if (
     // chevauchement horizontal
-    myLaserShootObj.posX + myLaserShootObj.width < enemySpaceShipsObj.posX ||
-    myLaserShootObj.posX > enemySpaceShipsObj.posX + enemySpaceShipsObj.width ||
+    myLaserShootObj.posX + myLaserShootObj.width < enemy.left ||
+    myLaserShootObj.posX > enemy.left + enemy.width ||
     // chevauchement vertical
-    myLaserShootObj.posY > enemySpaceShipsObj.posY + enemySpaceShipsObj.height
+    myLaserShootObj.posY > enemy.topb + enemy.height
   ) {
     return false;
   }
