@@ -1,25 +1,25 @@
+import {Enemy} from "../class/enemy.js";
+import {SpaceShip} from "../class/mySpaceShip.js";
+
+export const enemies = [];
+export let mySpaceShip = null;
+
 export function createElementGame(map) {
-  // Ennemi
-  const imgEnemySpaceShips = document.createElement("img");
-  imgEnemySpaceShips.src = "./img/enemySpaceShips.png";
-  imgEnemySpaceShips.alt = "enemy spaceship";
-  imgEnemySpaceShips.className = "enemy-spaceship";
-  imgEnemySpaceShips.style.position = "absolute";
-  imgEnemySpaceShips.style.top = "10";
-  imgEnemySpaceShips.style.left = "50%";
+  // Enemy
 
-  map.appendChild(imgEnemySpaceShips);
+  const numberOfEnemies = 5;
+  const spacing = 100;
+  const totalWidth = numberOfEnemies * spacing;
+  const startLeft = (map.clientWidth - totalWidth) / 2;
 
+  for (let i = 0; i < numberOfEnemies; i++) {
+    const x = startLeft + i * spacing;
+    const y = 20;
+    const enemy = new Enemy(x, y, map);
+    enemies.push(enemy);
+  }
   // Mon vaisseau
-  const imgSpaceShip = document.createElement("img");
-  imgSpaceShip.src = "./img/mySpaceShips.png";
-  imgSpaceShip.alt = "my spaceship";
-  imgSpaceShip.className = "my-spaceship";
-  imgSpaceShip.style.position = "absolute";
-  imgSpaceShip.style.bottom = "20px";
-
-  map.appendChild(imgSpaceShip);
-
-  const initialLeft = (map.clientWidth - imgSpaceShip.offsetWidth) / 2;
-  imgSpaceShip.style.left = `${initialLeft}px`;
+  const x = (map.clientWidth - 60) / 2;
+  const y = 20;
+  mySpaceShip = new SpaceShip(x, y, map);
 }

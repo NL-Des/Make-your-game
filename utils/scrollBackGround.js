@@ -1,9 +1,8 @@
-export function scrollBackGround(now, map, lastTime) {
+export function scrollBackGround(map, dt) {
   // Scroll infini du fond
   let posBackGroundImg = parseFloat(map.style.backgroundPositionY) || 0;
   const speed = 70; // vitesse en px/s
 
-  const dt = (now - lastTime) / 1000; // delta time en secondes
   posBackGroundImg += speed * dt; // déplace le fond vers le bas
 
   // Hauteur du fond pour le loop
