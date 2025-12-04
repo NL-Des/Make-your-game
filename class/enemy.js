@@ -2,14 +2,14 @@ export class Enemy {
   constructor(x, y, map) {
     this.x = x;
     this.y = y;
-    this.width = 50;
-    this.height = 50;
+    this.width = 30;
+    this.height = 30;
     this.hp = 1;
     this.isAlive = true;
     this.map = map;
 
     this.element = document.createElement("img");
-    this.element.src = "../img/enemySpaceShips1.png";
+    this.element.src = "img/enemySpaceShips1.png";
     this.element.alt = "enemy spaceship 1pdv";
     this.element.className = "enemy-spaceship1";
     this.element.style.position = "absolute";
@@ -48,12 +48,12 @@ export class Enemy {
   destroy() {
     this.isAlive = false;
     const explosion = document.createElement("img");
-    explosion.src = "../img/explosion.png";
+    explosion.src = "img/explosion.png";
     explosion.alt = "explosion";
     explosion.className = "explosion";
     explosion.style.position = "absolute";
-    explosion.style.width = "60px";
-    explosion.style.height = "60px";
+    explosion.style.width = "30px";
+    explosion.style.height = "30px";
 
     explosion.style.left = `${this.x - 5}px`;
     explosion.style.top = `${this.y - 5}px`;
