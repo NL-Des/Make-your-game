@@ -65,9 +65,9 @@ export function updateMyLaserShoot(map) {
       const enemyBox = enemy.getBoundingBox();
       // en cas de collision :
       if (colisionTester(enemyBox, myLaserShootObj)) {
+        laser.element.remove();
         soundManager.play("explosion");
         enemy.takeDamage();
-        laser.element.remove();
         lasers.splice(i, 1);
         enemyDestroyed = true;
         break;
