@@ -6,7 +6,7 @@ export function colisionTester(enemy, myLaserShootObj) {
     myLaserShootObj.posX + myLaserShootObj.width < enemy.left ||
     myLaserShootObj.posX > enemy.left + enemy.width ||
     // chevauchement vertical
-    myLaserShootObj.posY > enemy.topb + enemy.height
+    myLaserShootObj.posY > enemy.top + enemy.height
   ) {
     return false;
   }

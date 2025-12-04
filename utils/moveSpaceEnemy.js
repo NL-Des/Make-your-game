@@ -4,8 +4,7 @@ export function initMoveEnnemy(map) {
   if (!enemies.length) return console.warn("Aucun vaisseau ennemi trouvé");
 }
 
-const speed = 100; // déplacement horizontal en px/s
-const stepDown = 30; // déplacement vertical en px
+const speed = 50; // déplacement horizontal en px/s
 let direction = true; // true = droite, false = gauche
 let countDescentProgress = -1; // Initialisé à -1 pour ne pas déclencher les instructions de descentes.
 
