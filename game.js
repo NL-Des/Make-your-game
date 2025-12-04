@@ -89,29 +89,26 @@ document.getElementById("start-btn").addEventListener("click", () => {
 let gameRunning = true;
 
 export function endGame() {
-  // Stopper la boucle du jeu
   gameRunning = false;
-
-  // Affichage du Game Over avec score et temps
+ // Affichage du Game Over avec score et temps
   const popup = document.getElementById('defeat-popup');
   if (popup) {
     popup.innerHTML = `
-    <div class="game-over-content">
-      <h1>GAME OVER</h1>
-      <p>Score: ${inGameDisplay.currentScore}</p>
-      <p>Time: ${inGameDisplay.gameDuration}s</p>
-      <button id="restart-btn">Restart</button>
-    </div>
+      <div class="game-over-content">
+        <h1>GAME OVER</h1>
+        <p>Score: ${inGameDisplay.currentScore}</p>
+        <p>Time: ${inGameDisplay.gameDuration}s</p>
+        <button id="restart-btn">Restart</button>
+      </div>
     `;
     popup.classList.remove("hidden");
     popup.classList.add("visible");
+
+    const restartBtn = document.getElementById("restart-btn");
+    restartBtn.addEventListener("click", () => {
+      location.reload();
+    });
   }
 }
 
-const restartBtn = document.getElementById("restart-btn");
-if (restartBtn) {
-  restartBtn.addEventListener("click", () => {
-    location.reload();
-  });
-}
 
