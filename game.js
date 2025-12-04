@@ -4,6 +4,7 @@ import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 import {initMoveEnnemy, updateMoveEnnemy} from "./utils/moveSpaceEnemy.js";
 import {soundManager} from "./utils/sounds.js";
+import {colisionSpaceShip} from "./utils/colisionSpaceShip.js";
 
 const map = document.querySelector(".game");
 let lastTime = 0;
@@ -31,11 +32,12 @@ function gameLoop(now) {
   lastTime = now;
   // on lance la boucle de defilement du background dans le requestAnimationFrame
   scrollBackGround(map, dt);
+
   // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
   updateMoveEnnemy(map, dt);
   updateMyLaserShoot(map);
   updateMoveSpaceShip(map);
-
+  colisionSpaceShip();
   // recursive
   requestAnimationFrame(gameLoop);
 }

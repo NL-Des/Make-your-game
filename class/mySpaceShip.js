@@ -34,15 +34,15 @@ export class SpaceShip {
     return {
       left: this.x,
       right: this.x + this.width,
-      top: this.y,
-      bottom: this.y + this.height,
+      bottom: this.y,
+      top: this.y - this.height,
       width: this.width,
       height: this.height,
     };
   }
 
-  takeDamage() {
-    this.hp -= 1;
+  takeDamage(h) {
+    this.hp -= h;
     if (this.hp <= 0) {
       this.destroy();
     }
@@ -57,9 +57,8 @@ export class SpaceShip {
     explosion.style.position = "absolute";
     explosion.style.width = "60px";
     explosion.style.height = "60px";
-
     explosion.style.left = `${this.x - 5}px`;
-    explosion.style.top = `${this.y - 5}px`;
+    explosion.style.bottom = `${this.y - 5}px`;
 
     this.map.appendChild(explosion);
     this.element.remove();

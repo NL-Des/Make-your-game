@@ -67,7 +67,7 @@ export function updateMyLaserShoot(map) {
       if (colisionTester(enemyBox, myLaserShootObj)) {
         laser.element.remove();
         soundManager.play("explosion");
-        enemy.takeDamage();
+        enemy.takeDamage(1);
         lasers.splice(i, 1);
         enemyDestroyed = true;
         break;
