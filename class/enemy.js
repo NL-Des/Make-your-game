@@ -9,7 +9,7 @@ export class Enemy {
     this.map = map;
 
     this.element = document.createElement("img");
-    this.element.src = "../img/enemySpaceShips1.png";
+    this.element.src = "img/enemySpaceShips1.png";
     this.element.alt = "enemy spaceship 1pdv";
     this.element.className = "enemy-spaceship1";
     this.element.style.position = "absolute";
@@ -48,7 +48,7 @@ export class Enemy {
   destroy() {
     this.isAlive = false;
     const explosion = document.createElement("img");
-    explosion.src = "../img/explosion.png";
+    explosion.src = "img/explosion.png";
     explosion.alt = "explosion";
     explosion.className = "explosion";
     explosion.style.position = "absolute";

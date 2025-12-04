@@ -1,9 +1,9 @@
 class SoundManager {
   constructor() {
     this.sounds = {
-      laser: new Audio("../sounds/laser.mp3"),
-      explosion: new Audio("../sounds/explosion.mp3"),
-      background: new Audio("../sounds/background.mp3"),
+      laser: new Audio("sounds/laser.mp3"),
+      explosion: new Audio("sounds/explosion.mp3"),
+      background: new Audio("sounds/background.mp3"),
     };
 
     // Configuration de la musique de fond
