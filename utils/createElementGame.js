@@ -13,8 +13,6 @@ export function createElementGame(map) {
   const startLeft = (map.clientWidth - totalWidth) / 2;
 
   for (let i = 0; i < numberOfEnemies; i++) {
-    // imgEnemySpaceShips.style.left = `${i * 90}px`;
-
     const x = startLeft + i * spacing;
     const y = 20;
     const enemy = new Enemy(x, y, map);
