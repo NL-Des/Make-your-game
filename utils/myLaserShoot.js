@@ -25,7 +25,7 @@ export function initMyLaserShoot(map) {
 // Mise a jour de la position a chaque requestAnimationFrame
 export function updateMyLaserShoot(map) {
   const mapRect = map.getBoundingClientRect();
-  const speed = 10;
+  const speed = 15;
 
   if (keys.space) {
     const now = Date.now();

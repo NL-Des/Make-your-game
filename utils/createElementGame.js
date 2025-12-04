@@ -1,6 +1,8 @@
 import {Enemy} from "../class/enemy.js";
+import {SpaceShip} from "../class/mySpaceShip.js";
 
 export const enemies = [];
+export let mySpaceShip = null;
 
 export function createElementGame(map) {
   // Enemy
@@ -19,17 +21,7 @@ export function createElementGame(map) {
     enemies.push(enemy);
   }
   // Mon vaisseau
-  const imgSpaceShip = document.createElement("img");
-  imgSpaceShip.src = "./img/mySpaceShips.png";
-  imgSpaceShip.alt = "my spaceship";
-  imgSpaceShip.className = "my-spaceship";
-  imgSpaceShip.style.position = "absolute";
-  imgSpaceShip.style.bottom = "20px";
-
-  map.appendChild(imgSpaceShip);
-  // Attendre que l'image soit chargée pour calculer la position
-  imgSpaceShip.onload = function () {
-    const initialLeft = (map.clientWidth - imgSpaceShip.offsetWidth) / 2;
-    imgSpaceShip.style.left = `${initialLeft}px`;
-  };
+  const x = (map.clientWidth - 60) / 2;
+  const y = 20;
+  mySpaceShip = new SpaceShip(x, y, map);
 }

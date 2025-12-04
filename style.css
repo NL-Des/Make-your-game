@@ -42,23 +42,6 @@ h1 {
   position: relative;
   border: 2px solid white;
 }
-.friendly {
-  width: auto;
-}
-
-.my-spaceship {
-  width: 60px;
-  position: absolute;
-  left: 50%; /* Ajouté : centre horizontalement */
-}
-.enemy-spaceship {
-  object-fit: contain;
-  width: 60px;
-  position: absolute;
-  top: 10px;
-  left: 50%; /* Ajouté : centre horizontalement */
-  transform: translateX(-50%); /* Ajouté : ajustement du centrage */
-}
 
 footer {
   text-align: center;
