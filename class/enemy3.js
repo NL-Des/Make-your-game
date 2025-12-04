@@ -2,8 +2,8 @@ export class Enemy3 {
   constructor(x, y, map) {
     this.x = x;
     this.y = y;
-    this.width = 50;
-    this.height = 50;
+    this.width = 80;
+    this.height = 80;
     this.hp = 5;
     this.isAlive = true;
     this.map = map;
@@ -52,8 +52,8 @@ export class Enemy3 {
     explosion.alt = "explosion";
     explosion.className = "explosion";
     explosion.style.position = "absolute";
-    explosion.style.width = "60px";
-    explosion.style.height = "60px";
+    explosion.style.width = "80px";
+    explosion.style.height = "80px";
 
     explosion.style.left = `${this.x - 5}px`;
     explosion.style.top = `${this.y - 5}px`;
