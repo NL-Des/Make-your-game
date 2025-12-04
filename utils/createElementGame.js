@@ -1,6 +1,7 @@
 import {Enemy} from "../class/enemy.js";
 import {Enemy2} from "../class/enemy2.js";
 import {Enemy3} from "../class/enemy3.js";
+import {SpaceShip} from "../class/mySpaceShip.js";
 
 export const enemies = [];
 export let mySpaceShip = null;
