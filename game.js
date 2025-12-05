@@ -1,5 +1,5 @@
 import {scrollBackGround} from "./utils/scrollBackGround.js";
-import {createElementGame} from "./utils/createElementGame.js";
+import {createElementGame, numberOfEnemies} from "./utils/createElementGame.js";
 import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 import {initMoveEnnemy, updateMoveEnnemy} from "./utils/moveSpaceEnemy.js";
@@ -124,4 +124,27 @@ export function endGame() {
   }
 }
 
+export function checkVictory() {
+  if (numberOfEnemies <= 0) {
+    gameRunning = false;
 
+    const popup = document.getElementById('victory-popup');
+    if (popup) {
+      popup.innerHTML = `
+        <div class="game-over-content">
+          <h1>👾 YOU WIN ! </h1>
+          <p>Score: ${inGameDisplay.currentScore}</p>
+          <p>Time: ${inGameDisplay.gameDuration}s</p>
+          <button id="restart-btn">Restart</button>
+        </div>
+      `;
+      popup.classList.remove("hidden");
+      popup.classList.add("visible");
+
+      const restartBtn = document.getElementById("restart-btn");
+      restartBtn.addEventListener("click", () => {
+        location.reload();
+      });
+    }
+  }
+}
