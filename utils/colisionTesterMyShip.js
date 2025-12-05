@@ -1,10 +1,11 @@
 export function colisionTesterMyShip(mySpaceShip, laser) {
+  const laserRect = laser.element.getBoundingClientRect();
   if (
     // chevauchement horizontal
-    laser.x + laser.width < mySpaceShip.left || // Laser complètement à GAUCHE
-    laser.x > mySpaceShip.right || // Laser complètement à DROITE
-    laser.y + laser.height < mySpaceShip.top || // Laser complètement AU-DESSUS
-    laser.y > mySpaceShip.bottom
+    laserRect.right < mySpaceShip.left ||
+    laserRect.left > mySpaceShip.right ||
+    laserRect.bottom < mySpaceShip.top ||
+    laserRect.top > mySpaceShip.bottom
   ) {
     return false;
   }

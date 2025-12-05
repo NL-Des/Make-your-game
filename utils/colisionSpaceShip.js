@@ -26,8 +26,8 @@ export function colisionSpaceShip() {
     let laser = laserEnemy[i];
     if (colisionTesterMyShip(spaceShipRect, laser)) {
       mySpaceShip.takeDamage(1);
-      console.log(mySpaceShip.hp);
       laser.element.remove();
+      laserEnemy.splice(i, 1);
     }
   }
 }
