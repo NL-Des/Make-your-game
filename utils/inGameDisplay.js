@@ -1,3 +1,5 @@
+import {endGame} from "./victoryOrDefeat.js";
+
 // Création d'un modèle d'objet
 export class InGameDisplay {
     // constructor = méthode spéciale qui s'exécute automatiquement lorsqu'on crée un nouvel objet avec new InGameDisplay()
@@ -89,3 +91,34 @@ export class InGameDisplay {
 }
 
 }
+
+export const inGameDisplay = new InGameDisplay(document.body);
+
+// Test de la disparition des coeurs
+document.addEventListener("keydown", (e) => {
+  console.log("Touche pressée :", e.key);
+  if (e.key.toLowerCase() === "l") {
+    onEnemyDestroyed();
+  }
+});
+
+// Test de la disparition des coeurs + game over
+export function onEnemyDestroyed() {
+  inGameDisplay.loseLife();
+
+  if (inGameDisplay.isDead()) {
+    const popup = document.getElementById('defeat-popup');
+    if (popup) {
+      popup.classList.remove("hidden");
+      popup.classList.add("visible");
+    }
+    endGame();
+  }
+}
+
+// Test des scores
+document.addEventListener("keydown", (e) => {
+  if (e.key === "a") inGameDisplay.addScore(10);
+  if (e.key === "b") inGameDisplay.addScore(20);
+  if (e.key === "c") inGameDisplay.addScore(30);
+});

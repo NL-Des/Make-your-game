@@ -1,32 +1,15 @@
 import {scrollBackGround} from "./utils/scrollBackGround.js";
-import {createElementGame, numberOfEnemies} from "./utils/createElementGame.js";
+import {createElementGame} from "./utils/createElementGame.js";
 import {initMoveSpaceShip, updateMoveSpaceShip} from "./utils/moveSpaceShip.js";
 import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 import {initMoveEnnemy, updateMoveEnnemy} from "./utils/moveSpaceEnemy.js";
 import {soundManager} from "./utils/sounds.js";
-import { InGameDisplay } from "./utils/inGameDisplay.js";
+import {inGameDisplay} from "./utils/inGameDisplay.js";
+import {gameRunning} from "./utils/victoryOrDefeat.js"
 
 const map = document.querySelector(".game");
 const enemySpaceShips = document.querySelector("enemy-spaceship");
 let lastTime = 0;
-
-const inGameDisplay = new InGameDisplay(document.body);
-
-// Test de la disparition des coeurs
-document.addEventListener("keydown", (e) => {
-  console.log("Touche pressée :", e.key);
-  if (e.key.toLowerCase() === "l") {
-    onEnemyDestroyed();
-  }
-});
-
-// Test des scores
-document.addEventListener("keydown", (e) => {
-  if (e.key === "a") inGameDisplay.addScore(10);
-  if (e.key === "b") inGameDisplay.addScore(20);
-  if (e.key === "c") inGameDisplay.addScore(30);
-});
-
 
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
@@ -37,7 +20,6 @@ initMoveSpaceShip(map);
 initMoveEnnemy(map);
 initMyLaserShoot(map);
 
-// Initialisation du mouvement des vaisseaux ennemis.
 document.addEventListener(
   "click",
   function () {
@@ -46,21 +28,6 @@ document.addEventListener(
   {once: true}
 );
 }
-
-// Test de la disparition des coeurs + game over
-export function onEnemyDestroyed() {
-  inGameDisplay.loseLife();
-
-  if (inGameDisplay.isDead()) {
-    const popup = document.getElementById('defeat-popup');
-    if (popup) {
-      popup.classList.remove("hidden");
-      popup.classList.add("visible");
-    }
-    endGame();
-  }
-}
-
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
@@ -75,7 +42,6 @@ function gameLoop(now) {
   updateMoveEnnemy(map, dt);
   updateMyLaserShoot(map);
   updateMoveSpaceShip(map);
-  updateMyLaserShoot(map);
 
   inGameDisplay.update(now); // Mise à jour du timer
 
@@ -97,54 +63,3 @@ document.getElementById("start-btn").addEventListener("click", () => {
   lastTime = performance.now();
   requestAnimationFrame(gameLoop);
 });
-
-
-let gameRunning = true;
-
-export function endGame() {
-  gameRunning = false;
- // Affichage du Game Over avec score et temps
-  const popup = document.getElementById('defeat-popup');
-  if (popup) {
-    popup.innerHTML = `
-      <div class="game-over-content">
-        <h1>GAME OVER</h1>
-        <p>Score: ${inGameDisplay.currentScore}</p>
-        <p>Time: ${inGameDisplay.gameDuration}s</p>
-        <button id="restart-btn">Restart</button>
-      </div>
-    `;
-    popup.classList.remove("hidden");
-    popup.classList.add("visible");
-
-    const restartBtn = document.getElementById("restart-btn");
-    restartBtn.addEventListener("click", () => {
-      location.reload();
-    });
-  }
-}
-
-export function checkVictory() {
-  if (numberOfEnemies <= 0) {
-    gameRunning = false;
-
-    const popup = document.getElementById('victory-popup');
-    if (popup) {
-      popup.innerHTML = `
-        <div class="game-over-content">
-          <h1>👾 YOU WIN ! </h1>
-          <p>Score: ${inGameDisplay.currentScore}</p>
-          <p>Time: ${inGameDisplay.gameDuration}s</p>
-          <button id="restart-btn">Restart</button>
-        </div>
-      `;
-      popup.classList.remove("hidden");
-      popup.classList.add("visible");
-
-      const restartBtn = document.getElementById("restart-btn");
-      restartBtn.addEventListener("click", () => {
-        location.reload();
-      });
-    }
-  }
-}
