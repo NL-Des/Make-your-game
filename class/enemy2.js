@@ -1,3 +1,4 @@
+import {laserEnemy} from "./enemy.js";
 export class Enemy2 {
   constructor(x, y, map) {
     this.x = x;
@@ -64,5 +65,32 @@ export class Enemy2 {
     setTimeout(() => {
       explosion.remove();
     }, 300);
+  }
+  createLaser() {
+    const laser = document.createElement("img");
+    laser.src = "./img/laser-rouge.png";
+    laser.alt = "enemy laser shoot";
+    laser.className = "laser-shoot";
+    laser.style.position = "absolute";
+    laser.style.width = "4px";
+    laser.style.height = "30px";
+
+    // Utiliser this.x et this.y (plus fiable que style.left)
+    const laserX = this.x + this.width / 2 - 2; // Centre horizontal
+    const laserY = this.y + this.height; // Bas de l'ennemi
+
+    laser.style.left = `${laserX}px`;
+    laser.style.top = `${laserY}px`;
+
+    this.map.appendChild(laser);
+
+    // Stocker les infos du laser
+    laserEnemy.push({
+      element: laser,
+      x: laserX,
+      y: laserY,
+      width: 4,
+      height: 30,
+    });
   }
 }

@@ -41,9 +41,15 @@ export function updateMoveEnnemy(map, dt) {
   } else {
     // Mouvement horizontal.
     const displacement = speed * dt * (direction ? 1 : -1);
-
     enemies.forEach((enemy) => {
       enemy.updatePosition(enemy.x + displacement, enemy.y);
+    });
+    enemies.forEach((enemy) => {
+      const chance = Math.random();
+      if (chance < 0.01 && enemy.isAlive) {
+        // 1% de chance par frame
+        enemy.createLaser(map);
+      }
     });
   }
 }

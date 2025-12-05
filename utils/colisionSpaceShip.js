@@ -1,21 +1,33 @@
 import {enemies} from "./createElementGame.js";
 import {mySpaceShip} from "./createElementGame.js";
 import {soundManager} from "./sounds.js";
+import {laserEnemy} from "../class/enemy.js";
+import {colisionTesterMyShip} from "./colisionTesterMyShip.js";
 
 export function colisionSpaceShip() {
   // Tester collision avec tous les ennemis VIVANTS
   if (!mySpaceShip || !mySpaceShip.isAlive) return;
 
   const spaceShipRect = mySpaceShip.element.getBoundingClientRect();
-  console.log(spaceShipRect);
+
   for (let enemy of enemies) {
     const enemyRect = enemy.element.getBoundingClientRect();
-    console.log(enemyRect);
+
     // en cas de collision :
     if (enemyRect.bottom >= spaceShipRect.top) {
       soundManager.play("explosion");
       mySpaceShip.destroy();
-      enemy.destroy();
+      enemies.forEach((enemy) => {
+        enemy.destroy();
+      });
+    }
+  }
+  for (let i = laserEnemy.length - 1; i >= 0; i--) {
+    let laser = laserEnemy[i];
+    if (colisionTesterMyShip(spaceShipRect, laser)) {
+      mySpaceShip.takeDamage(1);
+      console.log(mySpaceShip.hp);
+      laser.element.remove();
     }
   }
 }

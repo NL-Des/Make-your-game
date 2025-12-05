@@ -5,6 +5,7 @@ import {initMyLaserShoot, updateMyLaserShoot} from "./utils/myLaserShoot.js";
 import {initMoveEnnemy, updateMoveEnnemy} from "./utils/moveSpaceEnemy.js";
 import {soundManager} from "./utils/sounds.js";
 import {colisionSpaceShip} from "./utils/colisionSpaceShip.js";
+import {updateEnemyLaserShoot} from "./utils/LaserEnemy.js";
 
 const map = document.querySelector(".game");
 let lastTime = 0;
@@ -37,6 +38,7 @@ function gameLoop(now) {
   updateMoveEnnemy(map, dt);
   updateMyLaserShoot(map);
   updateMoveSpaceShip(map);
+  updateEnemyLaserShoot(map, dt);
   colisionSpaceShip();
   // recursive
   requestAnimationFrame(gameLoop);
