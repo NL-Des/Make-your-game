@@ -3,6 +3,7 @@ import {inGameDisplay} from "./inGameDisplay.js";
 
 export let gameRunning = true;
 
+// Affichage popup game over
 export function endGame() {
   gameRunning = false;
  // Affichage du Game Over avec score et temps
@@ -26,6 +27,7 @@ export function endGame() {
   }
 }
 
+// Affichage popup victoire si nombre d'ennemi = 0
 export function checkVictory() {
   if (numberOfEnemies <= 0) {
     gameRunning = false;

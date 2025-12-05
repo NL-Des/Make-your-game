@@ -5,6 +5,7 @@ import {keys} from "./moveSpaceShip.js";
 import {soundManager} from "./sounds.js";
 import {decrementEnemies, numberOfEnemies} from './createElementGame.js';
 import {checkVictory} from './victoryOrDefeat.js';
+import {inGameDisplay} from './inGameDisplay.js'
 
 let lastShot = 0; // timestamp du dernier tir
 const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
@@ -74,6 +75,7 @@ export function updateMyLaserShoot(map) {
         enemy.takeDamage();
         lasers.splice(i, 1);
         decrementEnemies();
+        inGameDisplay.addScore(10);
         if (numberOfEnemies <= 0) {
           checkVictory();
         }

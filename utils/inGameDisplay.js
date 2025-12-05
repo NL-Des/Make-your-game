@@ -115,10 +115,3 @@ export function onEnemyDestroyed() {
     endGame();
   }
 }
-
-// Test des scores
-document.addEventListener("keydown", (e) => {
-  if (e.key === "a") inGameDisplay.addScore(10);
-  if (e.key === "b") inGameDisplay.addScore(20);
-  if (e.key === "c") inGameDisplay.addScore(30);
-});
