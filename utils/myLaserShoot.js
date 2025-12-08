@@ -3,9 +3,13 @@ import {enemies} from "./createElementGame.js";
 import {createMyLaser, lasers} from "./createMyLaser.js";
 import {keys} from "./moveSpaceShip.js";
 import {soundManager} from "./sounds.js";
+import {decrementEnemies, numberOfEnemies} from './createElementGame.js';
+import {checkVictory} from './victoryOrDefeat.js';
+import {inGameDisplay} from './inGameDisplay.js'
 
 let lastShot = 0; // timestamp du dernier tir
 const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
+export let enemyDestroyed = false;
 
 export function initMyLaserShoot(map) {
   document.addEventListener("keydown", function (event) {
@@ -39,7 +43,6 @@ export function updateMyLaserShoot(map) {
   // on commence par la fin pour ne pas avoir de probleme d'index lors de la suppression d'element (ne pas sauter d'index)
   for (let i = lasers.length - 1; i >= 0; i--) {
     const laser = lasers[i];
-    let enemyDestroyed = false;
     // On incremente le position du laser
     laser.bottom = laser.bottom + speed;
     laser.element.style.bottom = laser.bottom + "px"; // on utilise le point de reference du bas pour appliquer le deplacement
@@ -55,6 +58,8 @@ export function updateMyLaserShoot(map) {
       height: 30,
     };
 
+    let laserHit = false;
+
     // Tester collision avec tous les ennemis VIVANTS
     for (let j = enemies.length - 1; j >= 0; j--) {
       const enemy = enemies[j];
@@ -69,16 +74,19 @@ export function updateMyLaserShoot(map) {
         soundManager.play("explosion");
         enemy.takeDamage(1);
         lasers.splice(i, 1);
-        enemyDestroyed = true;
+        decrementEnemies();
+        inGameDisplay.addScore(10);
+        if (numberOfEnemies <= 0) {
+          checkVictory();
+        }
+        laserHit = true;
         break;
       }
     }
-    if (enemyDestroyed) continue;
-    // comme le point de reference est le bas du laser on fait la hauteur de lecran - la longueur du laser
+     if (laserHit) continue;
+    
     if (laser.bottom > map.clientHeight - 30) {
-      // on supprime l'element du DOM
       laser.element.remove();
-      // on supprtime l'element du tableau
       lasers.splice(i, 1);
     }
   }
