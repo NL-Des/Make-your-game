@@ -5,7 +5,6 @@ import {SpaceShip} from "../class/mySpaceShip.js";
 
 export const enemies = [];
 export let mySpaceShip = null;
-export let numberOfEnemies = 5;
 
 export function createElementGame(map) {
   // Constantes des objets Enemy
@@ -56,8 +55,4 @@ export function createElementGame(map) {
   const x = (map.clientWidth - 60) / 2;
   const y = 20;
   mySpaceShip = new SpaceShip(x, y, map);
-}
-
-export function decrementEnemies() {
-  numberOfEnemies -= 1;
 }

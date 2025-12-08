@@ -1,11 +1,10 @@
 import {colisionTester} from "./colisionTester.js";
-import {enemies} from "./createElementGame.js";
 import {createMyLaser, lasers} from "./createMyLaser.js";
 import {keys} from "./moveSpaceShip.js";
 import {soundManager} from "./sounds.js";
-import {decrementEnemies, numberOfEnemies} from './createElementGame.js';
-import {checkVictory} from './victoryOrDefeat.js';
-import {inGameDisplay} from './inGameDisplay.js'
+import {enemies} from "./createElementGame.js";
+import {checkVictory} from "./victoryOrDefeat.js";
+import {inGameDisplay} from "./inGameDisplay.js";
 
 let lastShot = 0; // timestamp du dernier tir
 const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
@@ -29,7 +28,7 @@ export function initMyLaserShoot(map) {
 // Mise a jour de la position a chaque requestAnimationFrame
 export function updateMyLaserShoot(map) {
   const mapRect = map.getBoundingClientRect();
-  const speed = 15;
+  const speed = 100;
 
   if (keys.space) {
     const now = Date.now();
@@ -74,17 +73,16 @@ export function updateMyLaserShoot(map) {
         soundManager.play("explosion");
         enemy.takeDamage(1);
         lasers.splice(i, 1);
-        decrementEnemies();
         inGameDisplay.addScore(10);
-        if (numberOfEnemies <= 0) {
+        if (enemies.length <= 0) {
           checkVictory();
         }
         laserHit = true;
         break;
       }
     }
-     if (laserHit) continue;
-    
+    if (laserHit) continue;
+
     if (laser.bottom > map.clientHeight - 30) {
       laser.element.remove();
       lasers.splice(i, 1);

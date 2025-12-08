@@ -1,4 +1,4 @@
-import {numberOfEnemies} from "./createElementGame.js";
+import {enemies} from "./createElementGame.js";
 import {inGameDisplay} from "./inGameDisplay.js";
 
 export let gameRunning = true;
@@ -6,8 +6,8 @@ export let gameRunning = true;
 // Affichage popup game over
 export function endGame() {
   gameRunning = false;
- // Affichage du Game Over avec score et temps
-  const popup = document.getElementById('defeat-popup');
+  // Affichage du Game Over avec score et temps
+  const popup = document.getElementById("defeat-popup");
   if (popup) {
     popup.innerHTML = `
       <div class="game-over-content">
@@ -29,10 +29,10 @@ export function endGame() {
 
 // Affichage popup victoire si nombre d'ennemi = 0
 export function checkVictory() {
-  if (numberOfEnemies <= 0) {
+  if (enemies.length <= 0) {
     gameRunning = false;
 
-    const popup = document.getElementById('victory-popup');
+    const popup = document.getElementById("victory-popup");
     if (popup) {
       popup.innerHTML = `
         <div class="game-over-content">

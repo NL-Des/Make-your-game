@@ -11,12 +11,9 @@ import {gameRunning} from "./utils/victoryOrDefeat.js";
 import {pause} from "./utils/pause.js";
 
 const map = document.querySelector(".game");
-const enemySpaceShips = document.querySelector("enemy-spaceship");
 let state = {gamePaused: false};
 let gameStartedRef = {started: false};
 let lastTime = 0;
-
-pause(state, gameStartedRef);
 
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
@@ -38,11 +35,13 @@ function initGame() {
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
-  if (!gameRunning) return;
-
-  measureFPS(now);
-
   if (!state.gamePaused) {
+    pause(state, gameStartedRef);
+
+    if (!gameRunning) return;
+
+    measureFPS(now);
+
     // dt => delta time entre l'appel de la fonction et la derniere fois qu'elle a été appelé / 1000 pour conversion en ms
     const dt = (now - lastTime) / 1000;
     // on reinitialise le moment ou la fonction a été appelé (qui deviendra la derniere fois qu'elle a été appelé au prochain appel O_o)
