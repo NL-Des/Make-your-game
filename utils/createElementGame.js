@@ -8,12 +8,12 @@ export let mySpaceShip = null;
 
 export function createElementGame(map) {
   // Constantes des objets Enemy
-  const numberOfEnemies = 8; //5
-  const numberOfEnemies2 = 8; //8
-  const numberOfEnemies3 = 3; //3
-  const spacingFighter1 = 70;
-  const spacingFighter2 = 70;
-  const spacingCruiser = 180;
+  const numberOfEnemies = 11; //5
+  const numberOfEnemies2 = 11; //8
+  const numberOfEnemies3 = 5; //3
+  const spacingFighter1 = 50;
+  const spacingFighter2 = 50;
+  const spacingCruiser = 100;
 
   // Largeur totaledes lignes de vaisseaux.
   //const spacing = 100;
@@ -29,7 +29,7 @@ export function createElementGame(map) {
   // Enemy
   for (let i = 0; i < numberOfEnemies; i++) {
     const x = startLeft + i * spacingFighter1;
-    const y = 220;
+    const y = 180;
     const enemy = new Enemy(x, y, map);
     enemies.push(enemy);
   }
