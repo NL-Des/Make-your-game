@@ -1,15 +1,16 @@
-import {enemies} from "./createElementGame.js";
+import {enemies, mySpaceShip} from "./createElementGame.js";
 import {inGameDisplay} from "./inGameDisplay.js";
 
 export let gameRunning = true;
 
 // Affichage popup game over
 export function endGame() {
-  gameRunning = false;
-  // Affichage du Game Over avec score et temps
-  const popup = document.getElementById("defeat-popup");
-  if (popup) {
-    popup.innerHTML = `
+  if (mySpaceShip.hp === 0) {
+    gameRunning = false;
+    // Affichage du Game Over avec score et temps
+    const popup = document.getElementById("defeat-popup");
+    if (popup) {
+      popup.innerHTML = `
       <div class="game-over-content">
         <h1>GAME OVER</h1>
         <p>Score: ${inGameDisplay.currentScore}</p>
@@ -17,13 +18,14 @@ export function endGame() {
         <button id="restart-btn">Restart</button>
       </div>
     `;
-    popup.classList.remove("hidden");
-    popup.classList.add("visible");
+      popup.classList.remove("hidden");
+      popup.classList.add("visible");
 
-    const restartBtn = document.getElementById("restart-btn");
-    restartBtn.addEventListener("click", () => {
-      location.reload();
-    });
+      const restartBtn = document.getElementById("restart-btn");
+      restartBtn.addEventListener("click", () => {
+        location.reload();
+      });
+    }
   }
 }
 

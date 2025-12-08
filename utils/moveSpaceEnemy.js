@@ -46,7 +46,7 @@ export function updateMoveEnnemy(map, dt) {
     });
     enemies.forEach((enemy) => {
       const chance = Math.random();
-      if (chance < 0.01 && enemy.isAlive) {
+      if (chance < 0.008 && enemy.isAlive) {
         // 1% de chance par frame
         enemy.createLaser(map);
       }

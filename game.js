@@ -7,23 +7,25 @@ import {soundManager} from "./utils/sounds.js";
 import {colisionSpaceShip} from "./utils/colisionSpaceShip.js";
 import {updateEnemyLaserShoot} from "./utils/LaserEnemy.js";
 import {inGameDisplay} from "./utils/inGameDisplay.js";
-import {gameRunning} from "./utils/victoryOrDefeat.js";
+import {checkVictory, endGame, gameRunning} from "./utils/victoryOrDefeat.js";
 import {pause} from "./utils/pause.js";
 
 const map = document.querySelector(".game");
 let state = {gamePaused: false};
 let gameStartedRef = {started: false};
 let lastTime = 0;
+let newLastTime = performance.now();
+let frames = 0;
+let fps = 0;
 
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
-  // on initialise la map et le vaisseau
   createElementGame(map);
-  // on initialise la position du vaisseau et on ecoute les touches gauche et droite
   initMoveSpaceShip(map);
   initMoveEnnemy(map);
   initMyLaserShoot(map);
 
+  //initialisation du son
   document.addEventListener(
     "click",
     function () {
@@ -56,13 +58,14 @@ function gameLoop(now) {
     updateEnemyLaserShoot(map, dt);
     colisionSpaceShip();
     inGameDisplay.update(now); // Mise à jour du timer
+    checkVictory();
+    endGame();
   }
   // recursive
   requestAnimationFrame(gameLoop);
 }
 
 document.getElementById("start-btn").addEventListener("click", () => {
-  // retirer la popup
   document.getElementById("start-popup").style.display = "none";
   document.getElementById("pause-indicator")?.classList.remove("hidden");
   gameStartedRef.started = true;
@@ -75,12 +78,8 @@ document.getElementById("start-btn").addEventListener("click", () => {
 
   // démarrer la boucle
   lastTime = performance.now();
-  requestAnimationFrame(gameLoop);
+  gameLoop(lastTime);
 });
-
-let newLastTime = performance.now();
-let frames = 0;
-let fps = 0;
 
 function measureFPS(timestamp) {
   frames++;
