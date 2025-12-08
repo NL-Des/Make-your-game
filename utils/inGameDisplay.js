@@ -14,6 +14,9 @@ export class InGameDisplay {
     this.startTime = null; // startTime : servira à stocker le moment où le jeu commence (horodatage de départ)
     this.gameDuration = 0; // gameDuration : servira à stocker le temps écoulé depuis le début du jeu.
 
+    this.pausedTime = 0;
+    this.pauseStartTime = null;
+
     // Création du conteneur pour afficher les vies
     this.livesContainer = document.createElement("div");
     this.livesContainer.id = "lives";
@@ -41,10 +44,23 @@ export class InGameDisplay {
     this.startTime = performance.now();
   }
 
+  pause() {
+    if (this.pauseStartTime === null) {
+      this.pauseStartTime = performance.now();
+    }
+  }
+
+  resume() {
+    if (this.pauseStartTime !== null) {
+      this.pausedTime += performance.now() - this.pauseStartTime;
+      this.pauseStartTime = null;
+    }
+  }
+
   // méthode qu'on appelle à chaque frame pour mettre à jour le timer
   update(currentTime) {
     if (this.startTime !== null) {
-      this.gameDuration = ((currentTime - this.startTime) / 1000).toFixed(1);
+      this.gameDuration = ((currentTime - this.startTime - this.pausedTime) / 1000).toFixed(1);
       this.timer.textContent = `Time : ${this.gameDuration}s`;
     }
   }

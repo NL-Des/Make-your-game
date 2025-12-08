@@ -58,20 +58,10 @@ function gameLoop(now) {
   requestAnimationFrame(gameLoop);
 }
 
-// Boutons popup pause
-document.getElementById("resume-btn").addEventListener("click", () => {
-  state.gamePaused = false;
-  document.getElementById("pause-popup").classList.add("hidden");
-  document.getElementById("pause-popup").classList.remove("visible");
-});
-
-document.getElementById("restart-btn-pause").addEventListener("click", () => {
-  location.reload();
-});
-
 document.getElementById("start-btn").addEventListener("click", () => {
   // retirer la popup
   document.getElementById("start-popup").style.display = "none";
+  document.getElementById("pause-indicator")?.classList.remove("hidden");
   gameStartedRef.started = true;
 
   // initialiser le jeu
