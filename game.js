@@ -24,6 +24,7 @@ function initGame() {
   initMoveSpaceShip(map);
   initMoveEnnemy(map);
   initMyLaserShoot(map);
+  pause(state, gameStartedRef);
 
   //initialisation du son
   document.addEventListener(
@@ -37,12 +38,13 @@ function initGame() {
 
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
-  if (!state.gamePaused) {
-    pause(state, gameStartedRef);
-
+  measureFPS(now);
+  if (state.gamePaused) {
+    lastTime = now;
+    requestAnimationFrame(gameLoop);
+    return;
+  }
     if (!gameRunning) return;
-
-    measureFPS(now);
 
     // dt => delta time entre l'appel de la fonction et la derniere fois qu'elle a été appelé / 1000 pour conversion en ms
     const dt = (now - lastTime) / 1000;
@@ -60,7 +62,7 @@ function gameLoop(now) {
     inGameDisplay.update(now); // Mise à jour du timer
     checkVictory();
     endGame();
-  }
+  
   // recursive
   requestAnimationFrame(gameLoop);
 }
