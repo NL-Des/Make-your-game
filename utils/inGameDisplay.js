@@ -1,11 +1,13 @@
-import {endGame} from "./victoryOrDefeat.js";
-
 // Création d'un modèle d'objet
+import {mySpaceShip} from "./createElementGame.js";
 export class InGameDisplay {
   // constructor = méthode spéciale qui s'exécute automatiquement lorsqu'on crée un nouvel objet avec new InGameDisplay()
   // parent = document.body : paramètre par défaut. Si on ne passe rien, parent sera document.body (le <body> de la page)
   // Le constructeur sert à initialiser l'objet, créer ses variables et éléments DOM.
-  constructor(parent = document.querySelector(".stats")) {
+  constructor(
+    parent = document.querySelector(".stats"),
+    spaceShip = mySpaceShip
+  ) {
     // Créer le conteneur pour le timer
     this.timer = document.createElement("div"); // this fait référence à l'objet courant (ici l'instance de InGameDisplay)
     this.timer.id = "timer";
@@ -21,10 +23,10 @@ export class InGameDisplay {
     // Création du conteneur pour afficher les vies
     this.livesContainer = document.createElement("div");
     this.livesContainer.id = "lives";
-    parent.appendChild(this.livesContainer);
 
+    parent.appendChild(this.livesContainer);
+    this.spaceShip = spaceShip;
     this.maxLives = 3;
-    this.currentLives = 3;
 
     this.heartFull = "/img/coeur.png";
     this.heartEmpty = "/img/coeurVide.png";
@@ -72,10 +74,10 @@ export class InGameDisplay {
   // Affichage des coeurs
   renderLives() {
     this.livesContainer.innerHTML = "";
-
+    let currentLives = this.spaceShip.hp;
     for (let i = 0; i < this.maxLives; i++) {
       const heart = document.createElement("img");
-      if (i < this.currentLives) {
+      if (i < currentLives) {
         heart.src = this.heartFull;
         heart.classList.add("heart-full");
       } else {
@@ -84,19 +86,6 @@ export class InGameDisplay {
       }
       this.livesContainer.appendChild(heart);
     }
-  }
-
-  // Perte d'une vie
-  loseLife() {
-    if (this.currentLives > 0) {
-      this.currentLives--;
-      this.renderLives();
-    }
-  }
-
-  // Perdu si on arrive à 0 coeur
-  isDead() {
-    return this.currentLives <= 0;
   }
 
   // Affichage du score à jour
@@ -112,26 +101,4 @@ export class InGameDisplay {
 }
 
 const statsContainer = document.querySelector(".stats");
-export const inGameDisplay = new InGameDisplay(statsContainer);
-
-// Test de la disparition des coeurs
-document.addEventListener("keydown", (e) => {
-  console.log("Touche pressée :", e.key);
-  if (e.key.toLowerCase() === "l") {
-    onEnemyDestroyed();
-  }
-});
-
-// Test de la disparition des coeurs + game over
-export function onEnemyDestroyed() {
-  inGameDisplay.loseLife();
-
-  if (inGameDisplay.isDead()) {
-    const popup = document.getElementById("defeat-popup");
-    if (popup) {
-      popup.classList.remove("hidden");
-      popup.classList.add("visible");
-    }
-    endGame();
-  }
-}
+export const inGameDisplay = new InGameDisplay(statsContainer, mySpaceShip);
