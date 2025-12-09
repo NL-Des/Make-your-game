@@ -65,9 +65,8 @@ export class InGameDisplay {
   }
 
   // Affichage des coeurs
-  renderLives() {
+  renderLives(currentLives) {
     this.livesContainer.innerHTML = "";
-    let currentLives = this.spaceShip.hp;
     for (let i = 0; i < this.maxLives; i++) {
       const heart = document.createElement("img");
       if (i < currentLives) {

@@ -2,6 +2,7 @@ import {Enemy} from "../class/enemy.js";
 import {Enemy2} from "../class/enemy2.js";
 import {Enemy3} from "../class/enemy3.js";
 import {SpaceShip} from "../class/mySpaceShip.js";
+import {inGameDisplay} from "./inGameDisplay.js";
 
 export const enemies = [];
 export let mySpaceShip = null;
@@ -54,5 +55,9 @@ export function createElementGame(map) {
   // Mon vaisseau
   const x = (map.clientWidth - 60) / 2;
   const y = 20;
-  mySpaceShip = new SpaceShip(x, y, map);
+
+  mySpaceShip = new SpaceShip(x, y, map, (hp) => {
+    inGameDisplay.renderLives(hp);
+  });
+  inGameDisplay.renderLives(mySpaceShip.hp);
 }
