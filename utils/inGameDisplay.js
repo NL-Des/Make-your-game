@@ -1,13 +1,9 @@
 // Création d'un modèle d'objet
-import {mySpaceShip} from "./createElementGame.js";
 export class InGameDisplay {
   // constructor = méthode spéciale qui s'exécute automatiquement lorsqu'on crée un nouvel objet avec new InGameDisplay()
   // parent = document.body : paramètre par défaut. Si on ne passe rien, parent sera document.body (le <body> de la page)
   // Le constructeur sert à initialiser l'objet, créer ses variables et éléments DOM.
-  constructor(
-    parent = document.querySelector(".stats"),
-    spaceShip = mySpaceShip
-  ) {
+  constructor(parent = document.querySelector(".stats")) {
     // Créer le conteneur pour le timer
     this.timer = document.createElement("div"); // this fait référence à l'objet courant (ici l'instance de InGameDisplay)
     this.timer.id = "timer";
@@ -25,13 +21,10 @@ export class InGameDisplay {
     this.livesContainer.id = "lives";
 
     parent.appendChild(this.livesContainer);
-    this.spaceShip = spaceShip;
     this.maxLives = 3;
 
     this.heartFull = "/img/coeur.png";
     this.heartEmpty = "/img/coeurVide.png";
-
-    this.renderLives();
 
     // Création du conteneur pour afficher le score
     this.score = document.createElement("div");
@@ -101,4 +94,4 @@ export class InGameDisplay {
 }
 
 const statsContainer = document.querySelector(".stats");
-export const inGameDisplay = new InGameDisplay(statsContainer, mySpaceShip);
+export const inGameDisplay = new InGameDisplay(statsContainer);

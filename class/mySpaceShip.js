@@ -1,5 +1,6 @@
+import {inGameDisplay} from "../utils/inGameDisplay.js";
 export class SpaceShip {
-  constructor(x, y, map) {
+  constructor(x, y, map, onHealthChange = null) {
     this.x = x;
     this.y = y;
     this.width = 60;
@@ -7,6 +8,7 @@ export class SpaceShip {
     this.hp = 3;
     this.isAlive = true;
     this.map = map;
+    this.onHealthChange = onHealthChange;
 
     this.element = document.createElement("img");
     this.element.src = "../img/mySpaceShips.png";
@@ -43,6 +45,9 @@ export class SpaceShip {
 
   takeDamage(h) {
     this.hp -= h;
+    if (this.onHealthChange) {
+      this.onHealthChange(this.hp);
+    }
     if (this.hp <= 0) {
       this.destroy();
     }
