@@ -49,6 +49,7 @@ function gameLoop(now) {
     // on reinitialise le moment ou la fonction a été appelé (qui deviendra la derniere fois qu'elle a été appelé au prochain appel O_o)
     lastTime = now;
     // on lance la boucle de defilement du background dans le requestAnimationFrame
+    endGame();
     scrollBackGround(map, dt);
 
     // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
@@ -59,7 +60,6 @@ function gameLoop(now) {
     colisionSpaceShip();
     inGameDisplay.update(now); // Mise à jour du timer
     checkVictory();
-    endGame();
   }
   // recursive
   requestAnimationFrame(gameLoop);

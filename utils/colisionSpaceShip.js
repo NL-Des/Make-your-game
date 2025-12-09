@@ -3,6 +3,7 @@ import {mySpaceShip} from "./createElementGame.js";
 import {soundManager} from "./sounds.js";
 import {laserEnemy} from "../class/enemy.js";
 import {colisionTesterMyShip} from "./colisionTesterMyShip.js";
+import {endGame} from "./victoryOrDefeat.js";
 
 export function colisionSpaceShip() {
   // Tester collision avec tous les ennemis VIVANTS
@@ -16,6 +17,7 @@ export function colisionSpaceShip() {
     // en cas de collision :
     if (enemyRect.bottom >= spaceShipRect.top) {
       soundManager.play("explosion");
+      mySpaceShip.takeDamage(3);
       mySpaceShip.destroy();
       enemies.forEach((enemy) => {
         enemy.destroy();

@@ -57,8 +57,6 @@ export function updateMyLaserShoot(map) {
       height: 30,
     };
 
-    let laserHit = false;
-
     // Tester collision avec tous les ennemis VIVANTS
     for (let j = enemies.length - 1; j >= 0; j--) {
       const enemy = enemies[j];
@@ -77,11 +75,10 @@ export function updateMyLaserShoot(map) {
         if (enemies.length <= 0) {
           checkVictory();
         }
-        laserHit = true;
+
         break;
       }
     }
-    if (laserHit) continue;
 
     if (laser.bottom > map.clientHeight - 30) {
       laser.element.remove();
