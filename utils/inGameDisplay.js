@@ -15,6 +15,7 @@ export class InGameDisplay {
 
     this.pausedTime = 0;
     this.pauseStartTime = null;
+    this.totalPausedTime = 0;
 
     // Création du conteneur pour afficher les vies
     this.livesContainer = document.createElement("div");
@@ -48,16 +49,20 @@ export class InGameDisplay {
 
   resume() {
     if (this.pauseStartTime !== null) {
-      this.pausedTime += performance.now() - this.pauseStartTime;
+      const pauseDuration = performance.now() - this.pauseStartTime;
+      this.totalPausedTime += pauseDuration;
       this.pauseStartTime = null;
     }
   }
 
   // méthode qu'on appelle à chaque frame pour mettre à jour le timer
   update(currentTime) {
+    if (this.pauseStartTime !== null) {
+      return; // Timer reste figé
+    }
     if (this.startTime !== null) {
       this.gameDuration = (
-        (currentTime - this.startTime - this.pausedTime) /
+        (currentTime - this.startTime - this.totalPausedTime) /
         1000
       ).toFixed(1);
       this.timer.textContent = `Time : ${this.gameDuration}s`;

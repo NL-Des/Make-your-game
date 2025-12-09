@@ -5,7 +5,7 @@ export let gameRunning = true;
 
 // Affichage popup game over
 export function endGame() {
-  if (mySpaceShip.hp === 0) {
+  if (mySpaceShip.hp <= 0) {
     gameRunning = false;
     // Affichage du Game Over avec score et temps
     const popup = document.getElementById("defeat-popup");

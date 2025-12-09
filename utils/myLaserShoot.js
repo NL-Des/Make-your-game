@@ -7,7 +7,7 @@ import {checkVictory} from "./victoryOrDefeat.js";
 import {inGameDisplay} from "./inGameDisplay.js";
 
 let lastShot = 0; // timestamp du dernier tir
-const cooldown = 300; // 300 ms = 1 tir/0.3 seconde max
+const cooldown = 600; // 300 ms = 1 tir/0.3 seconde max
 export let enemyDestroyed = false;
 
 export function initMyLaserShoot(map) {
@@ -26,9 +26,9 @@ export function initMyLaserShoot(map) {
 }
 
 // Mise a jour de la position a chaque requestAnimationFrame
-export function updateMyLaserShoot(map) {
+export function updateMyLaserShoot(map, dt) {
   const mapRect = map.getBoundingClientRect();
-  const speed = 10;
+  const speed = 200 * dt;
 
   if (keys.space) {
     const now = Date.now();
@@ -57,6 +57,8 @@ export function updateMyLaserShoot(map) {
       height: 30,
     };
 
+    let laserHit = false;
+
     // Tester collision avec tous les ennemis VIVANTS
     for (let j = enemies.length - 1; j >= 0; j--) {
       const enemy = enemies[j];
@@ -75,10 +77,11 @@ export function updateMyLaserShoot(map) {
         if (enemies.length <= 0) {
           checkVictory();
         }
-
+        laserHit = true;
         break;
       }
     }
+    if (laserHit) continue;
 
     if (laser.bottom > map.clientHeight - 30) {
       laser.element.remove();

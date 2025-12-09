@@ -29,10 +29,10 @@ export function initMoveSpaceShip(map) {
 }
 
 // on deplace le vaisseau en verififant si une touche est activée
-export function updateMoveSpaceShip(map) {
+export function updateMoveSpaceShip(map, dt) {
   if (!mySpaceShip || !mySpaceShip.isAlive) return;
   // deplacement en pixel (relancer par requestAnimationFrame toute les 16ms (60 fois par seconde))
-  const step = 5;
+  const step = 300 * dt;
   // mySpaceShip.offsetWidth => recupere la largeur reel de mySpaceShip (methode native)
   const maxLeft = map.clientWidth - mySpaceShip.width;
   let newX = mySpaceShip.x;

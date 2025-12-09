@@ -17,7 +17,7 @@ let lastTime = 0;
 let newLastTime = performance.now();
 let frames = 0;
 let fps = 0;
-
+let dt;
 // Initialisation du jeu sans lancer la boucle
 function initGame() {
   createElementGame(map);
@@ -39,25 +39,30 @@ function initGame() {
 // boucle pour créé le callback de tout les elements du jeux qui necessite le requestAnimationFrame
 function gameLoop(now) {
   measureFPS(now);
-  if (state.gamePaused) {
+  /*   if (state.gamePaused) {
     lastTime = now;
     requestAnimationFrame(gameLoop);
     return;
-  }
+  } */
   if (!gameRunning) return;
 
   // dt => delta time entre l'appel de la fonction et la derniere fois qu'elle a été appelé / 1000 pour conversion en ms
-  const dt = (now - lastTime) / 1000;
+  if (state.gamePaused) {
+    dt = 0;
+    lastTime = now;
+  } else {
+    dt = (now - lastTime) / 1000;
+    lastTime = now;
+  }
   // on reinitialise le moment ou la fonction a été appelé (qui deviendra la derniere fois qu'elle a été appelé au prochain appel O_o)
-  lastTime = now;
+
   // on lance la boucle de defilement du background dans le requestAnimationFrame
-  endGame();
   scrollBackGround(map, dt);
 
   // on recupere la position du vaisseau et applique le deplacement des touches requestAnimationFrame
   updateMoveEnnemy(map, dt);
-  updateMyLaserShoot(map);
-  updateMoveSpaceShip(map);
+  updateMyLaserShoot(map, dt);
+  updateMoveSpaceShip(map, dt);
   updateEnemyLaserShoot(map, dt);
   colisionSpaceShip();
   inGameDisplay.update(now); // Mise à jour du timer
