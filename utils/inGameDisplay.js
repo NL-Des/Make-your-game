@@ -2,13 +2,14 @@ import {endGame} from "./victoryOrDefeat.js";
 
 // Création d'un modèle d'objet
 export class InGameDisplay {
-    // constructor = méthode spéciale qui s'exécute automatiquement lorsqu'on crée un nouvel objet avec new InGameDisplay()
-    // parent = document.body : paramètre par défaut. Si on ne passe rien, parent sera document.body (le <body> de la page)
-    // Le constructeur sert à initialiser l'objet, créer ses variables et éléments DOM.
-  constructor(parent = document.body) {
+  // constructor = méthode spéciale qui s'exécute automatiquement lorsqu'on crée un nouvel objet avec new InGameDisplay()
+  // parent = document.body : paramètre par défaut. Si on ne passe rien, parent sera document.body (le <body> de la page)
+  // Le constructeur sert à initialiser l'objet, créer ses variables et éléments DOM.
+  constructor(parent = document.querySelector(".stats")) {
     // Créer le conteneur pour le timer
     this.timer = document.createElement("div"); // this fait référence à l'objet courant (ici l'instance de InGameDisplay)
     this.timer.id = "timer";
+    this.timer.textContent = "Time : 0.0s";
     parent.appendChild(this.timer); // On ajoute le div au parent fourni
 
     this.startTime = null; // startTime : servira à stocker le moment où le jeu commence (horodatage de départ)
@@ -60,27 +61,30 @@ export class InGameDisplay {
   // méthode qu'on appelle à chaque frame pour mettre à jour le timer
   update(currentTime) {
     if (this.startTime !== null) {
-      this.gameDuration = ((currentTime - this.startTime - this.pausedTime) / 1000).toFixed(1);
+      this.gameDuration = (
+        (currentTime - this.startTime - this.pausedTime) /
+        1000
+      ).toFixed(1);
       this.timer.textContent = `Time : ${this.gameDuration}s`;
     }
   }
 
   // Affichage des coeurs
   renderLives() {
-  this.livesContainer.innerHTML = "";
+    this.livesContainer.innerHTML = "";
 
-  for (let i = 0; i < this.maxLives; i++) {
-    const heart = document.createElement("img");
-    if (i < this.currentLives) {
-      heart.src = this.heartFull;
-      heart.classList.add("heart-full");
-    } else {
-      heart.src = this.heartEmpty;
-      heart.classList.add("heart-empty");
+    for (let i = 0; i < this.maxLives; i++) {
+      const heart = document.createElement("img");
+      if (i < this.currentLives) {
+        heart.src = this.heartFull;
+        heart.classList.add("heart-full");
+      } else {
+        heart.src = this.heartEmpty;
+        heart.classList.add("heart-empty");
+      }
+      this.livesContainer.appendChild(heart);
     }
-    this.livesContainer.appendChild(heart);
   }
-}
 
   // Perte d'une vie
   loseLife() {
@@ -97,18 +101,18 @@ export class InGameDisplay {
 
   // Affichage du score à jour
   renderScore() {
-  this.score.textContent = "Score : " + this.currentScore;
-}
+    this.score.textContent = "Score : " + this.currentScore;
+  }
 
-// Ajout du nombre de point au currentScore
+  // Ajout du nombre de point au currentScore
   addScore(points) {
-  this.currentScore += points;
-  this.renderScore();
+    this.currentScore += points;
+    this.renderScore();
+  }
 }
 
-}
-
-export const inGameDisplay = new InGameDisplay(document.body);
+const statsContainer = document.querySelector(".stats");
+export const inGameDisplay = new InGameDisplay(statsContainer);
 
 // Test de la disparition des coeurs
 document.addEventListener("keydown", (e) => {
@@ -123,7 +127,7 @@ export function onEnemyDestroyed() {
   inGameDisplay.loseLife();
 
   if (inGameDisplay.isDead()) {
-    const popup = document.getElementById('defeat-popup');
+    const popup = document.getElementById("defeat-popup");
     if (popup) {
       popup.classList.remove("hidden");
       popup.classList.add("visible");

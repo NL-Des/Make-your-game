@@ -41,6 +41,7 @@ h1 {
   border-radius: 10px;
   position: relative;
   border: 2px solid white;
+  justify-content: center;
 }
 
 footer {
@@ -48,35 +49,17 @@ footer {
 }
 
 #start-popup {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
   display: flex;
+  position: fixed;
+  width: 600px;
+  height: 600px;
   justify-content: center;
   align-items: center;
   z-index: 20;
 }
 
-.popup-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-image: url("./img/newbackgroundmap.png");
-  border: 2px solid white;
-  padding: 3rem;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-  width: 80%;
-  height: 70%;
-  max-width: 600px;
-  max-height: 500px;
-}
-
-
 #start-btn {
-  margin-top: 1rem;
-  padding: 1,2rem 2,5rem;
+  padding: 1, 2rem 2, 5rem;
   font-size: 1.5rem;
   cursor: pointer;
   border: none;
@@ -86,10 +69,7 @@ footer {
 }
 
 #timer {
-  position: absolute;
-  top: 16%;
-  left: 63%;
-  transform: translateX(-50%);
+  justify-content: flex-start;
   color: white;
   font-family: "Arial", sans-serif;
   font-size: 24px;
@@ -99,30 +79,24 @@ footer {
 }
 
 #lives {
+  margin-top: 5px;
   position: absolute;
-  bottom: 10%;
-  left: 34%;
-  display: flex;
-  gap: 0px;
+  left: 50%; /* Centre horizontalement */
+  transform: translateX(-50%); /* Ajuste pour centrer parfaitement */
 }
 
 .heart-full {
-  width: 70px;
-  height: 70px;
-  object-fit: contain;
+  width: 24px;
+  height: 24px;
 }
 
 .heart-empty {
-  width: 70px;
-  height: 70px;
-  object-fit: contain;
+  width: 24px;
+  height: 24px;
 }
 
 #score {
-  position : absolute;
-  top : 16%;
-  left : 38%;
-  transform: translateX(-50%);
+  margin-left: auto;
   color: white;
   font-family: "Arial", sans-serif;
   font-size: 24px;
@@ -253,10 +227,6 @@ footer {
 }
 
 #pause-indicator {
-  position: absolute;
-  bottom: 14%;
-  left: 62%;
-  transform: translateX(-50%);
   color: white;
   font-family: "Arial", sans-serif;
   font-size: 18px;
@@ -264,4 +234,11 @@ footer {
   text-shadow: 0 0 5px #fff, 0 0 10px #0ff;
   z-index: 10;
   opacity: 0.8;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
 }

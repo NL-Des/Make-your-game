@@ -14,18 +14,20 @@
         alt="name of game space invaders"
       />
     </h1>
-    <div id="start-popup">
-      <div class="popup-content">
-        <button id="start-btn">PLAY</button>
-      </div>
-    </div>
+
+    <div id="pause-indicator" class="hidden">ENTER : ⏸ PAUSE</div>
     <div class="banner">
       <div class="wicked">
         <img class="bad-jedi" src="./img/mechant.png" alt="jedi enemi" />
       </div>
       <div class="game">
+        <div class="stats"></div>
+        <div id="start-popup">
+          <div class="popup-content">
+            <button id="start-btn">PLAY</button>
+          </div>
+        </div>
       </div>
-      <div id="pause-indicator" class="hidden">ENTER : ⏸ PAUSE</div>
       <div class="friendly">
         <img class="good-jedi" src="./img/gentil.png" alt="jedi allié" />
       </div>
@@ -34,13 +36,12 @@
     <div id="victory-popup" class="hidden">🎉 YOU WIN! 🎉</div>
 
     <div id="pause-popup" class="hidden">
-    <div class="pause-content">
-      <h1>⏸ PAUSE</h1>
-      <button id="resume-btn">Continue</button>
-      <button id="restart-btn-pause">Restart</button>
+      <div class="pause-content">
+        <h1>⏸ PAUSE</h1>
+        <button id="resume-btn">Continue</button>
+        <button id="restart-btn-pause">Restart</button>
+      </div>
     </div>
-  </div>
-
   </body>
   <footer>Left/right keys to move, spacebar to shoot</footer>
   <script type="module" src="game.js"></script>
