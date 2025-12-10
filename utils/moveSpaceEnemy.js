@@ -46,8 +46,25 @@ export function updateMoveEnnemy(map, dt) {
     });
     enemies.forEach((enemy) => {
       const chance = Math.random();
-      if (chance < 0.005 && enemy.isAlive) {
+      if (
+        chance < 0.005 &&
+        enemy.isAlive &&
+        enemy.element.className === "enemy-spaceship1"
+      ) {
         // 1% de chance par frame
+        enemy.createLaser(map);
+      } else if (
+        chance < 0.01 &&
+        enemy.isAlive &&
+        enemy.element.className === "enemy-spaceship2"
+      ) {
+        enemy.createLaser(map);
+      } else if (
+        chance < 0.01 &&
+        enemy.isAlive &&
+        enemy.element.className === "enemy-spaceship3"
+      ) {
+        enemy.createLaser(map);
         enemy.createLaser(map);
       }
     });
