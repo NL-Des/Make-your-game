@@ -1,9 +1,8 @@
-import {enemies} from "./createElementGame.js";
-import {mySpaceShip} from "./createElementGame.js";
-import {soundManager} from "./sounds.js";
-import {laserEnemy} from "../class/enemy.js";
+import {enemies} from "../createElementGame.js";
+import {mySpaceShip} from "../createElementGame.js";
+import {soundManager} from "../sounds.js";
+import {laserEnemy} from "../../class/enemy.js";
 import {colisionTesterMyShip} from "./colisionTesterMyShip.js";
-import {endGame} from "./victoryOrDefeat.js";
 
 export function colisionSpaceShip() {
   // Tester collision avec tous les ennemis VIVANTS

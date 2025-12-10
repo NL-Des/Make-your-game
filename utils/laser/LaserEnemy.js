@@ -1,6 +1,6 @@
-import {laserEnemy} from "../class/enemy.js";
-import {enemies} from "./createElementGame.js";
-import {colisionTesterEnemyVsEnemy} from "./colisionTesterEnemyVsEnemy.js";
+import {laserEnemy} from "../../class/enemy.js";
+import {enemies} from "../createElementGame.js";
+import {colisionTesterEnemyVsEnemy} from "../colision/colisionTesterEnemyVsEnemy.js";
 
 export function updateEnemyLaserShoot(map, dt) {
   const mapRect = map.getBoundingClientRect();
