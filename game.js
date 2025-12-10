@@ -64,8 +64,8 @@ function gameLoop(now) {
   updateMyLaserShoot(map, dt);
   updateMoveSpaceShip(map, dt);
   updateEnemyLaserShoot(map, dt);
-  colisionSpaceShip();
   inGameDisplay.update(now); // Mise à jour du timer
+  colisionSpaceShip();
   checkVictory();
   endGame();
 

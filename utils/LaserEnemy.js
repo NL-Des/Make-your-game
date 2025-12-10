@@ -14,12 +14,13 @@ export function updateEnemyLaserShoot(map, dt) {
     // On incremente le position du laser
     laser.y += speed * dt;
 
-    if (laser.y === previousY) {
-      laser.element.remove();
-      laserEnemy.splice(i, 1);
-      continue;
+    if (dt !== 0) {
+      if (laser.y === previousY) {
+        laser.element.remove();
+        laserEnemy.splice(i, 1);
+        continue;
+      }
     }
-
     if (laser.y + laser.height >= mapRect.height) {
       laser.element.remove();
       laserEnemy.splice(i, 1);

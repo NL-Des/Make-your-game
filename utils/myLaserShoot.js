@@ -30,12 +30,14 @@ export function updateMyLaserShoot(map, dt) {
   const mapRect = map.getBoundingClientRect();
   const speed = 200 * dt;
 
-  if (keys.space) {
-    const now = Date.now();
-    if (now - lastShot >= cooldown) {
-      lastShot = now;
-      createMyLaser(map);
-      soundManager.play("laser");
+  if (dt !== 0) {
+    if (keys.space) {
+      const now = Date.now();
+      if (now - lastShot >= cooldown) {
+        lastShot = now;
+        createMyLaser(map);
+        soundManager.play("laser");
+      }
     }
   }
 
